@@ -201,6 +201,12 @@ footer a{text-decoration:underline}
 .dep{background:#fff;border:1px solid #f3dcc6;border-radius:16px;padding:20px}
 .dep .st{color:#f5a623;font-size:18px;margin-bottom:6px}.dep p{font-size:15.5px;margin-bottom:10px}
 @media(max-width:900px){.deps{grid-template-columns:1fr}}
+
+.hero-mock{position:relative;padding-bottom:60px}
+.hero-mock .mae{border-radius:22px;filter:none;box-shadow:0 18px 40px rgba(20,40,90,.18)}
+.hero-mock .fan2{position:absolute;left:-30px;bottom:0;width:62%}
+@media(max-width:900px){.hero-mock .fan2{left:-6px;width:66%}}
+@media(max-width:900px){.hero-grid{display:flex;flex-direction:column;gap:8px}.hero-grid>div:first-child{display:contents}.hero .eyebrow{order:1}.hero h1{order:2}.hero-mock{order:3;margin-bottom:8px}.hero .lead{order:4}.hero .stats{order:5}.hero .price-line{order:6}.hero .price-note{order:7}.hero .btn{order:8}.hero .btn-sub{order:9}.hero .badges{order:10}}
 </style>
 </head>
 <body>
@@ -238,7 +244,7 @@ footer a{text-decoration:underline}
       </div>
     </div>
 
-    <div class="hero-mock"><img src="img/mock/hero-fan.webp" alt="Cadernos do kit encadernados" loading="eager"></div>
+    <div class="hero-mock"><img class="mae" src="img/mae-1.webp" alt="Mãe e filho fazendo atividade do kit" loading="eager"><img class="fan2" src="img/mock/hero-fan.webp" alt="Cadernos do kit" loading="eager"></div>
   </div>
 </header>
 
@@ -328,6 +334,7 @@ footer a{text-decoration:underline}
       <div class="eyebrow">Quem já usa</div>
       <h2 style="font-size:clamp(24px,3.8vw,34px)">Feito para a mãe de rotina corrida que não abre mão de participar</h2>
     </div>
+    <img src="img/mae-2.webp" alt="" loading="lazy" style="display:block;width:100%;max-width:420px;margin:0 auto 22px;border-radius:18px">
     <div class="deps">
       <div class="dep"><div class="st">★★★★★</div><p>"Eu amei! Me ajuda muito, pois minha rotina é corrida e mesmo assim não quero deixar de participar do aprendizado do meu filho!"</p><b>Milene</b></div>
       <div class="dep"><div class="st">★★★★★</div><p>"Simplesmente incrível poder contar com conteúdos pensados para o desenvolvimento das crianças. Me ajuda muito, pois consigo encaixar na nossa rotina e ainda consigo tirar meus filhos das telas."</p><b>M. Souza</b></div>
