@@ -185,6 +185,17 @@ footer a{text-decoration:underline}
   .sec{padding:44px 0}
   body{font-size:16.5px}
 }
+
+.hero-mock img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(20,40,90,.18))}
+.cads{grid-template-columns:repeat(2,1fr)}
+.cad{display:flex;gap:16px;align-items:center}
+.cad .cm{width:96px;flex:0 0 96px;height:auto}
+.bcard .bm{width:150px;display:block;margin:0 auto 10px}
+.stack>div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px}
+.stack em{font-style:normal;opacity:.6;font-size:13px}
+.stack s{color:#f87171;white-space:nowrap}
+.stack .tot{font-weight:800;font-size:19px;border-bottom:0}
+@media(max-width:900px){.cads{grid-template-columns:1fr}.cad .cm{width:80px;flex-basis:80px}}
 </style>
 </head>
 <body>
@@ -222,11 +233,7 @@ footer a{text-decoration:underline}
       </div>
     </div>
 
-    <div class="fan">
-      <img src="img/labirinto.jpg" alt="Folha de labirinto do kit" loading="eager">
-      <img src="img/tracado.jpg" alt="Folha de traçado da letra A" loading="eager">
-      <img src="img/caca-palavras.jpg" alt="Folha de caça-palavras" loading="eager">
-    </div>
+    <div class="hero-mock"><img src="img/mock/hero-fan.webp" alt="Cadernos do kit encadernados" loading="eager"></div>
   </div>
 </header>
 
@@ -275,21 +282,21 @@ footer a{text-decoration:underline}
       <p style="color:var(--suave);margin-top:8px">Cada caderno tem capa, faixa de idade em cada folha e dificuldade que cresce aos poucos.</p>
     </div>
     <div class="cads">
-      <div class="cad"><div class="n">CADERNO 01</div><h3>Traçado e Escrita</h3><p>Alfabeto maiúsculo, minúsculo e números, com apoio que diminui linha a linha.</p><span class="pg">63 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 02</div><h3>Letra Cursiva</h3><p>A letra de mão do jeito que a escola pede, com pauta dupla e ponto de partida.</p><span class="pg">53 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 03</div><h3>Atenção e Concentração</h3><p>Caça-letras e caça-números com 108 quadradinhos por folha.</p><span class="pg">37 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 04</div><h3>Labirintos</h3><p>132 labirintos diferentes em três níveis, do fácil ao desafio grande.</p><span class="pg">133 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 05</div><h3>Ligue os Pontos</h3><p>20 figuras escondidas, contando de 1 em 1, de 2 em 2, de 5 em 5 e de 10 em 10.</p><span class="pg">81 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 06</div><h3>Pintar por Números</h3><p>O desenho só aparece quando a criança pinta. Número e cor ao mesmo tempo.</p><span class="pg">25 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 07</div><h3>Adição</h3><p>Do 1+1 às somas de três algarismos, em três níveis. 1.576 contas.</p><span class="pg">87 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 08</div><h3>Subtração</h3><p>Mesma progressão, sem nunca cair em resultado negativo. 1.576 contas.</p><span class="pg">87 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 09</div><h3>Multiplicação e Tabuada</h3><p>Tabuada do 1 ao 10 com coluna de treino e desafio embaralhado.</p><span class="pg">51 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 10</div><h3>Divisão</h3><p>800 divisões exatas, com divisores de 2 a 10 e espaço para o cálculo.</p><span class="pg">41 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 11</div><h3>Raciocínio Lógico</h3><p>Sequências numéricas com lacunas e 120 sudokus 4x4.</p><span class="pg">71 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 12</div><h3>Horas e Dinheiro</h3><p>Relógio analógico e soma de cédulas e moedas em real.</p><span class="pg">61 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 13</div><h3>Sílabas e Leitura</h3><p>17 famílias silábicas completas até a primeira frase lida sozinha.</p><span class="pg">34 páginas</span></div>
-      <div class="cad"><div class="n">CADERNO 14</div><h3>Palavras e Caça-Palavras</h3><p>12 temas do mundo da criança, com 60 caça-palavras em quadro 13x13.</p><span class="pg">121 páginas</span></div>
-      <div class="cad" style="background:#eaf1ff;border-color:#c9daff"><div class="n">EXTRA</div><h3>Comece por aqui</h3><p>Guia de 1 página com as 6 regras para o kit funcionar de verdade, mais o índice.</p><span class="pg">2 páginas</span></div>
+      <div class="cad"><img class="cm" src="img/mock/01-tracado-e-escrita.webp" alt="" loading="lazy"><div><div class="n">CADERNO 01</div><h3>Traçado e Escrita</h3><p>Alfabeto maiúsculo, minúsculo e números, com apoio que diminui linha a linha.</p><span class="pg">63 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/02-letra-cursiva.webp" alt="" loading="lazy"><div><div class="n">CADERNO 02</div><h3>Letra Cursiva</h3><p>A letra de mão do jeito que a escola pede, com pauta dupla e ponto de partida.</p><span class="pg">53 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/03-atencao-e-concentracao.webp" alt="" loading="lazy"><div><div class="n">CADERNO 03</div><h3>Atenção e Concentração</h3><p>Caça-letras e caça-números com 108 quadradinhos por folha.</p><span class="pg">37 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/04-labirintos.webp" alt="" loading="lazy"><div><div class="n">CADERNO 04</div><h3>Labirintos</h3><p>132 labirintos diferentes em três níveis, do fácil ao desafio grande.</p><span class="pg">133 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/05-ligue-os-pontos.webp" alt="" loading="lazy"><div><div class="n">CADERNO 05</div><h3>Ligue os Pontos</h3><p>20 figuras escondidas, contando de 1 em 1, de 2 em 2, de 5 em 5 e de 10 em 10.</p><span class="pg">81 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/06-pintar-por-numeros.webp" alt="" loading="lazy"><div><div class="n">CADERNO 06</div><h3>Pintar por Números</h3><p>O desenho só aparece quando a criança pinta. Número e cor ao mesmo tempo.</p><span class="pg">25 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/07-adicao.webp" alt="" loading="lazy"><div><div class="n">CADERNO 07</div><h3>Adição</h3><p>Do 1+1 às somas de três algarismos, em três níveis. 1.576 contas.</p><span class="pg">87 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/08-subtracao.webp" alt="" loading="lazy"><div><div class="n">CADERNO 08</div><h3>Subtração</h3><p>Mesma progressão, sem nunca cair em resultado negativo. 1.576 contas.</p><span class="pg">87 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/09-multiplicacao-e-tabuada.webp" alt="" loading="lazy"><div><div class="n">CADERNO 09</div><h3>Multiplicação e Tabuada</h3><p>Tabuada do 1 ao 10 com coluna de treino e desafio embaralhado.</p><span class="pg">51 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/10-divisao.webp" alt="" loading="lazy"><div><div class="n">CADERNO 10</div><h3>Divisão</h3><p>800 divisões exatas, com divisores de 2 a 10 e espaço para o cálculo.</p><span class="pg">41 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/11-raciocinio-logico.webp" alt="" loading="lazy"><div><div class="n">CADERNO 11</div><h3>Raciocínio Lógico</h3><p>Sequências numéricas com lacunas e 120 sudokus 4x4.</p><span class="pg">71 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/12-horas-e-dinheiro.webp" alt="" loading="lazy"><div><div class="n">CADERNO 12</div><h3>Horas e Dinheiro</h3><p>Relógio analógico e soma de cédulas e moedas em real.</p><span class="pg">61 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/13-silabas-e-leitura.webp" alt="" loading="lazy"><div><div class="n">CADERNO 13</div><h3>Sílabas e Leitura</h3><p>17 famílias silábicas completas até a primeira frase lida sozinha.</p><span class="pg">34 páginas</span></div></div>
+      <div class="cad"><img class="cm" src="img/mock/14-palavras-e-caca-palavras.webp" alt="" loading="lazy"><div><div class="n">CADERNO 14</div><h3>Palavras e Caça-Palavras</h3><p>12 temas do mundo da criança, com 60 caça-palavras em quadro 13x13.</p><span class="pg">121 páginas</span></div></div>
+      <div class="cad" style="background:#eaf1ff;border-color:#c9daff"><img class="cm" src="img/mock/00-comece-por-aqui.webp" alt="" loading="lazy"><div><div class="n">EXTRA</div><h3>Comece por aqui</h3><p>Guia de 1 página com as 6 regras para o kit funcionar de verdade, mais o índice.</p><span class="pg">2 páginas</span></div></div>
     </div>
   </div>
 </section>
@@ -338,17 +345,17 @@ footer a{text-decoration:underline}
       <p style="color:var(--suave);margin-top:8px">Nada de enchimento. Cada um tira um obstáculo real entre comprar e usar com a criança.</p>
     </div>
     <div class="bonus">
-      <div class="bcard"><span class="tag">BÔNUS 01</span>
+      <div class="bcard"><img class="bm" src="img/mock/bonus-01-ingles-para-criancas.webp" alt="" loading="lazy"><span class="tag">BÔNUS 01</span>
         <h3>Inglês para Crianças</h3>
         <p>96 palavras em 8 temas, com traçado guiado em inglês e linha para escrever o significado.</p>
         <div class="val"><s>R$ 37,00</s> → <b>incluso</b></div>
       </div>
-      <div class="bcard"><span class="tag">BÔNUS 02</span>
+      <div class="bcard"><img class="bm" src="img/mock/bonus-02-atividades-adaptadas.webp" alt="" loading="lazy"><span class="tag">BÔNUS 02</span>
         <h3>Atividades Adaptadas</h3>
         <p>38 páginas com menos estímulo e uma tarefa por vez: ligar iguais, achar o diferente, contar, padrões e rotinas visuais. Para TEA e TDAH.</p>
         <div class="val"><s>R$ 57,00</s> → <b>incluso</b></div>
       </div>
-      <div class="bcard"><span class="tag">BÔNUS 03</span>
+      <div class="bcard"><img class="bm" src="img/mock/bonus-03-rotina-e-certificados.webp" alt="" loading="lazy"><span class="tag">BÔNUS 03</span>
         <h3>Rotina, Conquistas e Certificados</h3>
         <p>5 quadros de rotina para a parede, 4 quadros de conquista semanal, 8 certificados e 30 brincadeiras sem tela sem comprar nada.</p>
         <div class="val"><s>R$ 47,00</s> → <b>incluso</b></div>
@@ -358,6 +365,25 @@ footer a{text-decoration:underline}
 </section>
 
 <!-- ============ PLANOS ============ -->
+<!-- ============ TUDO QUE VOCÊ RECEBE ============ -->
+<section class="sec" style="background:#1f2a44;color:#fff">
+  <div class="wrap" style="max-width:760px">
+    <div class="center" style="margin-bottom:22px"><h2 style="font-size:clamp(25px,4vw,36px);color:#fff">Tudo que você recebe</h2></div>
+    <img src="img/mock/bundle-14.webp" alt="" loading="lazy" style="width:100%;margin-bottom:10px">
+    <img src="img/mock/bundle-bonus.webp" alt="" loading="lazy" style="width:70%;display:block;margin:0 auto 22px">
+    <div class="stack">
+      <div><span>14 cadernos de atividades · 947 páginas</span><s>R$ 97</s></div>
+      <div><span>Bônus 01 · Inglês para Crianças <em>(Completo)</em></span><s>R$ 37</s></div>
+      <div><span>Bônus 02 · Atividades Adaptadas <em>(Completo)</em></span><s>R$ 57</s></div>
+      <div><span>Bônus 03 · Rotina, Conquistas e Certificados <em>(Completo)</em></span><s>R$ 47</s></div>
+      <div class="tot"><span>Total</span><s>R$ 238</s></div>
+    </div>
+    <p class="center" style="margin-top:18px;font-size:19px">Hoje a partir de <b style="color:#4ade80;font-size:28px">R$ 10</b></p>
+    <div class="center" style="margin-top:14px"><a class="btn" href="#planos">QUERO O KIT AGORA</a></div>
+  </div>
+</section>
+
+
 <section class="sec" id="planos" style="background:#fff;border-top:1px solid var(--linha)">
   <div class="wrap">
     <div class="center" style="margin-bottom:40px">
