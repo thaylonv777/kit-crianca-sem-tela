@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Criança Sem Tela — 1.017 páginas de atividades para imprimir</title>
+<meta name="description" content="17 cadernos, 1.017 páginas e mais de 21 mil exercícios prontos para imprimir. Acesso imediato, pagamento único, garantia de 7 dias.">
+<meta property="og:title" content="Kit Criança Sem Tela — 1.017 páginas para imprimir">
+<meta property="og:description" content="17 cadernos de atividades para a criança fazer longe da tela. Acesso imediato por e-mail.">
+<meta property="og:image" content="img/capa-tracado.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#2a63e8; --azul-esc:#1a46b0; --laranja:#f7861f; --verde:#1fa85c;
+  --tinta:#17202e; --suave:#5d6a7e; --linha:#e3e8f0; --fundo:#fbfcfe;
+  --radius:16px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);
+  background:var(--fundo);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.fk{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.18;letter-spacing:-.01em}
+img{max-width:100%;display:block;border:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.sec{padding:60px 0}
+.sec.tight{padding:44px 0}
+.eyebrow{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--azul);font-weight:600;margin-bottom:12px}
+.center{text-align:center}
+
+/* ---------- barra topo ---------- */
+.topbar{background:linear-gradient(90deg,var(--laranja),#ff9e3d);color:#fff;text-align:center;
+  padding:9px 16px;font-size:14px;font-weight:700;letter-spacing:.02em}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(170deg,#eaf1ff 0%,#fbfcfe 70%);padding:46px 0 10px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(30px,5.2vw,50px);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--azul)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--suave);margin-bottom:22px;max-width:52ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 14px;min-width:96px}
+.stat b{display:block;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px;color:var(--azul);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--suave)}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px;flex-wrap:wrap}
+.price-old{color:var(--suave);text-decoration:line-through;font-size:18px}
+.price-now{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:46px;color:var(--verde);font-weight:700;line-height:1}
+.price-note{font-size:14px;color:var(--suave);margin-bottom:20px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,#24b65f,#149a4c);color:#fff;font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;
+  font-size:19px;padding:17px 30px;border-radius:14px;border:0;cursor:pointer;width:100%;
+  box-shadow:0 8px 20px rgba(20,154,76,.3);transition:transform .12s ease,box-shadow .12s ease;
+  text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,154,76,.36)}
+.btn.azul{background:linear-gradient(180deg,#3a72f0,#2250c9);box-shadow:0 8px 20px rgba(42,99,232,.3)}
+.btn.ghost{background:#fff;color:var(--azul);border:2px solid var(--azul);box-shadow:none}
+.btn-sub{font-size:13.5px;color:var(--suave);text-align:center;margin-top:10px}
+
+.badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--suave)}
+.badges span{display:inline-flex;align-items:center;gap:6px}
+.tick{width:17px;height:17px;border-radius:50%;background:var(--verde);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex:0 0 auto}
+
+/* leque de páginas */
+.fan{position:relative;height:420px}
+.fan img{position:absolute;width:62%;border-radius:10px;border:1px solid var(--linha);
+  box-shadow:0 14px 34px rgba(23,32,46,.16);background:#fff}
+.fan img:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
+.fan img:nth-child(2){left:19%;top:8px;transform:rotate(-1deg);z-index:2}
+.fan img:nth-child(3){right:0;top:46px;transform:rotate(7deg)}
+
+/* ---------- dor ---------- */
+.dor{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.dor p{font-size:18px;color:#36425a;max-width:62ch;margin:0 auto 16px}
+.dor .destaque{font-weight:800;color:var(--tinta)}
+
+/* ---------- galeria ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.gal img{aspect-ratio:1/1.414;object-fit:cover;object-position:top}
+.gal figcaption{font-size:12.5px;color:var(--suave);padding:8px 10px;border-top:1px solid var(--linha);
+  font-weight:700}
+
+/* ---------- cadernos ---------- */
+.cads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cad{background:#fff;border:1px solid var(--linha);border-radius:var(--radius);padding:20px}
+.cad .n{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:13px;color:var(--azul);font-weight:600;letter-spacing:.06em}
+.cad h3{font-size:19px;margin:4px 0 6px}
+.cad p{font-size:14.5px;color:var(--suave);margin-bottom:10px}
+.cad .pg{display:inline-block;font-size:12.5px;font-weight:800;color:var(--azul);
+  background:#eaf1ff;border-radius:99px;padding:4px 11px}
+
+/* ---------- passos ---------- */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.passo{background:#fff;border:1px solid var(--linha);border-radius:var(--radius);padding:24px}
+.passo .num{width:38px;height:38px;border-radius:12px;background:var(--azul);color:#fff;
+  font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.passo .t{font-size:12.5px;font-weight:800;color:var(--laranja);letter-spacing:.08em;text-transform:uppercase}
+.passo h3{font-size:18px;margin:4px 0 8px}
+.passo p{font-size:15px;color:var(--suave)}
+
+/* ---------- para quem ---------- */
+.quem{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quem div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;
+  font-weight:700;font-size:15.5px;display:flex;gap:10px;align-items:center}
+
+/* ---------- bônus ---------- */
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bcard{background:#fff;border:2px solid #ffe3c4;border-radius:var(--radius);padding:22px;position:relative}
+.bcard .tag{position:absolute;top:-11px;left:20px;background:var(--laranja);color:#fff;
+  font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:12px;padding:4px 12px;border-radius:99px;letter-spacing:.05em}
+.bcard h3{font-size:18px;margin:8px 0 6px}
+.bcard p{font-size:14.5px;color:var(--suave);margin-bottom:12px}
+.bcard .val{font-weight:800;font-size:14px}
+.bcard .val s{color:var(--suave);font-weight:400}
+.bcard .val b{color:var(--verde)}
+
+/* ---------- planos ---------- */
+.planos{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start}
+.plano{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:30px;position:relative}
+.plano.destaque{border:3px solid var(--verde);box-shadow:0 18px 44px rgba(31,168,92,.14)}
+.selo{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--verde);
+  color:#fff;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:13px;padding:6px 18px;border-radius:99px;white-space:nowrap}
+.plano h3{font-size:24px;margin-bottom:4px}
+.plano .sub{font-size:14.5px;color:var(--suave);margin-bottom:18px}
+.plano ul{list-style:none;margin:18px 0}
+.plano li{display:flex;gap:10px;padding:7px 0;font-size:15.5px;border-bottom:1px dashed #eef1f6}
+.plano li:last-child{border:0}
+.plano li s{color:var(--suave);font-size:13px}
+.x{width:17px;height:17px;border-radius:50%;background:#e6eaf1;color:#97a2b3;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+
+/* ---------- garantia ---------- */
+.gar{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:34px;
+  display:grid;grid-template-columns:140px 1fr;gap:26px;align-items:center}
+.selo-gar{width:140px;height:140px;border-radius:50%;border:4px solid var(--verde);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--verde);
+  font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1}
+.selo-gar b{font-size:42px}
+.selo-gar span{font-size:14px;letter-spacing:.1em}
+
+/* ---------- faq ---------- */
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;
+  padding:16px 20px}
+.faq summary{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:17px;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--azul);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:12px;color:var(--suave);font-size:15.5px}
+
+/* ---------- final ---------- */
+.final{background:linear-gradient(165deg,var(--azul),var(--azul-esc));color:#fff;text-align:center}
+.final h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:14px}
+.final p{opacity:.9;max-width:58ch;margin:0 auto 26px;font-size:18px}
+.final .btn{max-width:440px;margin:0 auto}
+.final .badges{justify-content:center;color:rgba(255,255,255,.82)}
+
+footer{padding:36px 0 110px;font-size:13.5px;color:var(--suave);text-align:center}
+footer a{text-decoration:underline}
+
+/* ---------- barra fixa mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:50;
+  box-shadow:0 -6px 20px rgba(23,32,46,.1)}
+.sticky .in{display:flex;align-items:center;gap:12px;max-width:var(--max);margin:0 auto}
+.sticky .p{flex:0 0 auto;line-height:1.1}
+.sticky .p s{font-size:12px;color:var(--suave);display:block}
+.sticky .p b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px;color:var(--verde)}
+.sticky .btn{font-size:16px;padding:13px 18px}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .fan{height:300px;order:-1}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .cads,.passos,.bonus,.quem{grid-template-columns:1fr}
+  .planos{grid-template-columns:1fr}
+  .gar{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .sticky{display:block}
+  .sec{padding:44px 0}
+  body{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">OFERTA DE LANÇAMENTO · ACESSO IMEDIATO POR E-MAIL</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Material digital para imprimir em casa</div>
+      <h1>1.017 páginas de atividades para o seu filho fazer <em>longe da tela</em></h1>
+      <p class="lead">17 cadernos em PDF, do traçado das primeiras letras até a tabuada. Você baixa, imprime e entrega. Sem app, sem assinatura, sem mensalidade.</p>
+
+      <div class="stats">
+        <div class="stat"><b>1.017</b><span>páginas</span></div>
+        <div class="stat"><b>21.183</b><span>exercícios</span></div>
+        <div class="stat"><b>17</b><span>cadernos</span></div>
+        <div class="stat"><b>2 a 10</b><span>anos</span></div>
+      </div>
+
+      <div class="price-line">
+        <span class="price-old">R$ 97,00</span>
+        <span class="price-now">R$ 10,00</span>
+      </div>
+      <div class="price-note">Pagamento único. Sem mensalidade. Imprima quantas vezes quiser.</div>
+
+      <a class="btn" href="#planos">QUERO O KIT AGORA</a>
+      <div class="btn-sub">Acesso enviado por e-mail logo após o pagamento</div>
+
+      <div class="badges">
+        <span><i class="tick">✓</i> Acesso imediato</span>
+        <span><i class="tick">✓</i> Pagamento seguro</span>
+        <span><i class="tick">✓</i> Garantia de 7 dias</span>
+      </div>
+    </div>
+
+    <div class="fan">
+      <img src="img/labirinto.jpg" alt="Folha de labirinto do kit" loading="eager">
+      <img src="img/tracado.jpg" alt="Folha de traçado da letra A" loading="eager">
+      <img src="img/caca-palavras.jpg" alt="Folha de caça-palavras" loading="eager">
+    </div>
+  </div>
+</header>
+
+<!-- ============ DOR ============ -->
+<section class="sec tight dor">
+  <div class="wrap center">
+    <div class="eyebrow">Isso parece familiar?</div>
+    <p>Você tira o tablet da mão e vem o choro. Devolve e vem a culpa.</p>
+    <p>Já tentou imprimir atividade da internet: baixou folhas soltas, com qualidade ruim, sem ordem nenhuma, e em dois dias a criança enjoou.</p>
+    <p class="destaque">O problema nunca foi a criança. É que atividade solta não segura ninguém. O que prende é material que vai ficando mais difícil no ritmo certo.</p>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:30px">
+      <div class="eyebrow">Dê uma olhada por dentro</div>
+      <h2 style="font-size:clamp(25px,4vw,36px)">Essas são páginas reais do kit</h2>
+      <p style="color:var(--suave);margin-top:8px">Nada de foto de banco de imagem. É exatamente o que você vai imprimir.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/tracado.jpg" alt="Traçado da letra A com pauta" loading="lazy"><figcaption>Traçado das letras</figcaption></figure>
+      <figure><img src="img/cursiva.jpg" alt="Letra cursiva para cobrir" loading="lazy"><figcaption>Letra cursiva</figcaption></figure>
+      <figure><img src="img/caca-letras.jpg" alt="Caça-letras" loading="lazy"><figcaption>Caça-letras</figcaption></figure>
+      <figure><img src="img/labirinto.jpg" alt="Labirinto" loading="lazy"><figcaption>Labirintos</figcaption></figure>
+      <figure><img src="img/ligue-pontos.jpg" alt="Ligue os pontos" loading="lazy"><figcaption>Ligue os pontos</figcaption></figure>
+      <figure><img src="img/pintar.jpg" alt="Pintar por números" loading="lazy"><figcaption>Pintar por números</figcaption></figure>
+      <figure><img src="img/adicao.jpg" alt="Contas de adição" loading="lazy"><figcaption>Contas armadas</figcaption></figure>
+      <figure><img src="img/tabuada.jpg" alt="Tabuada" loading="lazy"><figcaption>Tabuada</figcaption></figure>
+      <figure><img src="img/relogio.jpg" alt="Que horas são" loading="lazy"><figcaption>Horas no relógio</figcaption></figure>
+      <figure><img src="img/dinheiro.jpg" alt="Sistema monetário" loading="lazy"><figcaption>Dinheiro</figcaption></figure>
+      <figure><img src="img/silabas.jpg" alt="Família silábica" loading="lazy"><figcaption>Sílabas</figcaption></figure>
+      <figure><img src="img/sudoku.jpg" alt="Sudoku infantil" loading="lazy"><figcaption>Sudoku 4x4</figcaption></figure>
+    </div>
+    <div style="max-width:420px;margin:30px auto 0"><a class="btn azul" href="#planos">QUERO ESSAS ATIVIDADES</a></div>
+  </div>
+</section>
+
+<!-- ============ CADERNOS ============ -->
+<section class="sec" style="background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:32px">
+      <div class="eyebrow">O que você recebe</div>
+      <h2 style="font-size:clamp(25px,4vw,36px)">14 cadernos, organizados por habilidade</h2>
+      <p style="color:var(--suave);margin-top:8px">Cada caderno tem capa, faixa de idade em cada folha e dificuldade que cresce aos poucos.</p>
+    </div>
+    <div class="cads">
+      <div class="cad"><div class="n">CADERNO 01</div><h3>Traçado e Escrita</h3><p>Alfabeto maiúsculo, minúsculo e números, com apoio que diminui linha a linha.</p><span class="pg">63 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 02</div><h3>Letra Cursiva</h3><p>A letra de mão do jeito que a escola pede, com pauta dupla e ponto de partida.</p><span class="pg">53 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 03</div><h3>Atenção e Concentração</h3><p>Caça-letras e caça-números com 108 quadradinhos por folha.</p><span class="pg">37 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 04</div><h3>Labirintos</h3><p>132 labirintos diferentes em três níveis, do fácil ao desafio grande.</p><span class="pg">133 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 05</div><h3>Ligue os Pontos</h3><p>20 figuras escondidas, contando de 1 em 1, de 2 em 2, de 5 em 5 e de 10 em 10.</p><span class="pg">81 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 06</div><h3>Pintar por Números</h3><p>O desenho só aparece quando a criança pinta. Número e cor ao mesmo tempo.</p><span class="pg">25 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 07</div><h3>Adição</h3><p>Do 1+1 às somas de três algarismos, em três níveis. 1.576 contas.</p><span class="pg">87 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 08</div><h3>Subtração</h3><p>Mesma progressão, sem nunca cair em resultado negativo. 1.576 contas.</p><span class="pg">87 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 09</div><h3>Multiplicação e Tabuada</h3><p>Tabuada do 1 ao 10 com coluna de treino e desafio embaralhado.</p><span class="pg">51 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 10</div><h3>Divisão</h3><p>800 divisões exatas, com divisores de 2 a 10 e espaço para o cálculo.</p><span class="pg">41 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 11</div><h3>Raciocínio Lógico</h3><p>Sequências numéricas com lacunas e 120 sudokus 4x4.</p><span class="pg">71 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 12</div><h3>Horas e Dinheiro</h3><p>Relógio analógico e soma de cédulas e moedas em real.</p><span class="pg">61 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 13</div><h3>Sílabas e Leitura</h3><p>17 famílias silábicas completas até a primeira frase lida sozinha.</p><span class="pg">34 páginas</span></div>
+      <div class="cad"><div class="n">CADERNO 14</div><h3>Palavras e Caça-Palavras</h3><p>12 temas do mundo da criança, com 60 caça-palavras em quadro 13x13.</p><span class="pg">121 páginas</span></div>
+      <div class="cad" style="background:#eaf1ff;border-color:#c9daff"><div class="n">EXTRA</div><h3>Comece por aqui</h3><p>Guia de 1 página com as 6 regras para o kit funcionar de verdade, mais o índice.</p><span class="pg">2 páginas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASSOS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:32px">
+      <div class="eyebrow">Como funciona</div>
+      <h2 style="font-size:clamp(25px,4vw,36px)">Do pagamento à primeira atividade em 10 minutos</h2>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><div class="t">2 minutos</div><h3>Pague e receba por e-mail</h3><p>Assim que o pagamento é confirmado, o link de acesso chega no seu e-mail. Abre no celular, no tablet ou no computador.</p></div>
+      <div class="passo"><div class="num">2</div><div class="t">5 minutos</div><h3>Escolha e imprima</h3><p>Abra o caderno que combina com a idade e imprima de 3 a 5 folhas. Papel comum, impressora comum, preto e branco serve.</p></div>
+      <div class="passo"><div class="num">3</div><div class="t">15 minutos por dia</div><h3>Entregue e observe</h3><p>Cada folha tem a faixa de idade no canto. Comece por uma faixa abaixo para a criança ganhar confiança já na primeira.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section class="sec tight" style="background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:24px">
+      <h2 style="font-size:clamp(23px,3.6vw,32px)">Para quem é o kit</h2>
+    </div>
+    <div class="quem">
+      <div><i class="tick">✓</i> Mães e pais em casa</div>
+      <div><i class="tick">✓</i> Avós que ficam com os netos</div>
+      <div><i class="tick">✓</i> Professores da educação infantil</div>
+      <div><i class="tick">✓</i> Professores do fundamental I</div>
+      <div><i class="tick">✓</i> Psicopedagogos e terapeutas</div>
+      <div><i class="tick">✓</i> Reforço escolar e colônia de férias</div>
+    </div>
+    <p style="text-align:center;color:var(--suave);font-size:15px;margin-top:20px;max-width:70ch;margin-left:auto;margin-right:auto">
+      Indicado dos 2 aos 10 anos. O bônus de atividades adaptadas foi montado com menos estímulo por folha e uma tarefa por vez, pensando em crianças com TEA e TDAH.
+    </p>
+  </div>
+</section>
+
+<!-- ============ BÔNUS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:38px">
+      <div class="eyebrow">Só no Kit Completo</div>
+      <h2 style="font-size:clamp(25px,4vw,36px)">3 bônus que resolvem o "e agora?"</h2>
+      <p style="color:var(--suave);margin-top:8px">Nada de enchimento. Cada um tira um obstáculo real entre comprar e usar com a criança.</p>
+    </div>
+    <div class="bonus">
+      <div class="bcard"><span class="tag">BÔNUS 01</span>
+        <h3>Inglês para Crianças</h3>
+        <p>96 palavras em 8 temas, com traçado guiado em inglês e linha para escrever o significado.</p>
+        <div class="val"><s>R$ 37,00</s> → <b>incluso</b></div>
+      </div>
+      <div class="bcard"><span class="tag">BÔNUS 02</span>
+        <h3>Atividades Adaptadas</h3>
+        <p>38 páginas com menos estímulo e uma tarefa por vez: ligar iguais, achar o diferente, contar, padrões e rotinas visuais. Para TEA e TDAH.</p>
+        <div class="val"><s>R$ 57,00</s> → <b>incluso</b></div>
+      </div>
+      <div class="bcard"><span class="tag">BÔNUS 03</span>
+        <h3>Rotina, Conquistas e Certificados</h3>
+        <p>5 quadros de rotina para a parede, 4 quadros de conquista semanal, 8 certificados e 30 brincadeiras sem tela sem comprar nada.</p>
+        <div class="val"><s>R$ 47,00</s> → <b>incluso</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section class="sec" id="planos" style="background:#fff;border-top:1px solid var(--linha)">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px">
+      <div class="eyebrow">Escolha o seu kit</div>
+      <h2 style="font-size:clamp(25px,4vw,36px)">Duas formas de começar hoje</h2>
+      <p style="color:var(--suave);margin-top:8px">Pagamento único, sem assinatura. O acesso chega por e-mail em poucos minutos.</p>
+    </div>
+
+    <div class="planos">
+      <div class="plano">
+        <h3>Kit Básico</h3>
+        <div class="sub">Os 14 cadernos principais</div>
+        <div class="price-line"><span class="price-old">R$ 97,00</span><span class="price-now" style="font-size:38px">R$ 10</span></div>
+        <div class="price-note">pagamento único</div>
+        <ul>
+          <li><i class="tick">✓</i> 14 cadernos · 946 páginas</li>
+          <li><i class="tick">✓</i> Mais de 20.500 exercícios</li>
+          <li><i class="tick">✓</i> Guia "Comece por aqui" + índice</li>
+          <li><i class="tick">✓</i> Acesso imediato por e-mail</li>
+          <li><i class="tick">✓</i> Acesso vitalício, imprima sempre</li>
+          <li><i class="x">×</i> <s>Inglês para Crianças</s></li>
+          <li><i class="x">×</i> <s>Atividades Adaptadas (TEA/TDAH)</s></li>
+          <li><i class="x">×</i> <s>Rotina, Conquistas e Certificados</s></li>
+        </ul>
+        <a class="btn ghost" href="#" data-checkout="basico">QUERO O KIT BÁSICO</a>
+        <div class="btn-sub">Garantia de 7 dias inclusa</div>
+      </div>
+
+      <div class="plano destaque">
+        <span class="selo">MAIS ESCOLHIDO · LEVA TUDO</span>
+        <h3>Kit Completo</h3>
+        <div class="sub">Os 14 cadernos + os 3 bônus</div>
+        <div class="price-line"><span class="price-old">R$ 238,00</span><span class="price-now">R$ 27</span></div>
+        <div class="price-note">pagamento único · só R$ 17 a mais para levar tudo</div>
+        <ul>
+          <li><i class="tick">✓</i> <b>Tudo do Kit Básico</b></li>
+          <li><i class="tick">✓</i> 17 cadernos · 1.017 páginas</li>
+          <li><i class="tick">✓</i> 21.183 exercícios</li>
+          <li><i class="tick">✓</i> 🇬🇧 Inglês para Crianças <s>R$ 37</s></li>
+          <li><i class="tick">✓</i> 🧩 Atividades Adaptadas TEA/TDAH <s>R$ 57</s></li>
+          <li><i class="tick">✓</i> ⭐ Rotina, Conquistas e Certificados <s>R$ 47</s></li>
+          <li><i class="tick">✓</i> Novos cadernos adicionados sem custo</li>
+        </ul>
+        <a class="btn" href="#" data-checkout="completo">QUERO O KIT COMPLETO</a>
+        <div class="btn-sub">Garantia de 7 dias inclusa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="gar">
+      <div class="selo-gar"><b>7</b><span>DIAS</span></div>
+      <div>
+        <h2 style="font-size:26px;margin-bottom:10px">O risco é todo meu</h2>
+        <p style="color:var(--suave)">Baixe o kit, imprima as folhas e teste com a criança. Se em até 7 dias você achar que não valeu, manda um e-mail e eu devolvo os 100% do valor. Sem formulário e sem perguntar o motivo. Vale para o Kit Básico e para o Kit Completo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" style="background:#fff;border-top:1px solid var(--linha)">
+  <div class="wrap" style="max-width:780px">
+    <div class="center" style="margin-bottom:28px">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2 style="font-size:clamp(24px,3.6vw,32px)">O que perguntam antes de comprar</h2>
+    </div>
+    <details open><summary>Como eu recebo depois de pagar?</summary><p>Assim que o pagamento é confirmado, chega um e-mail com o link de acesso. Lá estão todos os cadernos em PDF, um por um, prontos para baixar. Confira a caixa de spam se não achar.</p></details>
+    <details><summary>Em que formato estão as atividades?</summary><p>PDF em tamanho A4. Abre em qualquer celular, tablet ou computador e imprime em impressora comum.</p></details>
+    <details><summary>Preciso de impressora colorida?</summary><p>Não. O material foi desenhado para ficar legível em preto e branco. Só o caderno de pintar por números fica melhor com a legenda colorida, e mesmo assim funciona em P&B.</p></details>
+    <details><summary>Para qual idade serve?</summary><p>De 2 a 10 anos. Cada folha tem a faixa de idade no canto superior direito, então dá para escolher sem adivinhar. Se tiver mais de um filho, o mesmo kit atende todos.</p></details>
+    <details><summary>Serve para criança com TDAH ou autismo?</summary><p>O Kit Completo traz um caderno bônus com atividades adaptadas: menos estímulo por folha, contorno mais grosso e uma tarefa por vez. Não substitui acompanhamento profissional, é material de apoio.</p></details>
+    <details><summary>Posso usar na minha sala de aula?</summary><p>Pode. O uso é liberado em casa, em sala de aula e em atendimento. O que não pode é revender ou distribuir o arquivo.</p></details>
+    <details><summary>É assinatura? Vai cobrar de novo?</summary><p>Não. É pagamento único, uma vez só. O acesso é vitalício e você imprime quantas vezes quiser.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta por e-mail, sem precisar explicar nada.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="sec final">
+  <div class="wrap">
+    <h2>Quinze minutos por dia, uma folha de cada vez</h2>
+    <p>947 páginas no Kit Básico (R$ 10) ou 1.017 páginas em 17 cadernos no Kit Completo (R$ 27). Teste por 7 dias sem risco.</p>
+    <a class="btn" href="#planos">QUERO O KIT CRIANÇA SEM TELA</a>
+    <div class="badges" style="margin-top:22px">
+      <span><i class="tick">✓</i> Acesso imediato</span>
+      <span><i class="tick">✓</i> Pagamento único</span>
+      <span><i class="tick">✓</i> Garantia de 7 dias</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Kit Criança Sem Tela</b> · Produto 100% digital. Nenhum material físico será enviado.</p>
+    <p style="margin-top:8px">Suporte: <a href="mailto:SEU@EMAIL.COM">SEU@EMAIL.COM</a></p>
+    <p style="margin-top:8px">© 2026 · <a href="#">Termos de Uso</a> · <a href="#">Política de Privacidade</a></p>
+  </div>
+</footer>
+
+<!-- ============ BARRA FIXA MOBILE ============ -->
+<div class="sticky">
+  <div class="in">
+    <div class="p"><s>R$ 97,00</s><b>R$ 10</b></div>
+    <a class="btn" href="#planos">QUERO O KIT</a>
+  </div>
+</div>
+
+<script>
+/* 1. Cole aqui os links do seu checkout */
+var CHECKOUT = {
+  basico:   "https://pay.kiwify.com.br/zk3dN92",
+  completo: "https://pay.kiwify.com.br/v9edhi1"
+};
+
+/* repassa os utms da campanha para o checkout */
+document.querySelectorAll('[data-checkout]').forEach(function(a){
+  var destino = CHECKOUT[a.getAttribute('data-checkout')];
+  if(!destino || destino.indexOf('COLE-AQUI') > -1) return;
+  var qs = window.location.search.replace('?','');
+  a.href = qs ? destino + (destino.indexOf('?')>-1?'&':'?') + qs : destino;
+});
+
+/* evento de clique no botão, para o pixel */
+document.querySelectorAll('a.btn').forEach(function(a){
+  a.addEventListener('click', function(){
+    if (window.fbq) fbq('track','InitiateCheckout');
+  });
+});
+</script>
+</body>
+</html>
