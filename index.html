@@ -440,6 +440,15 @@ src="https://www.facebook.com/tr?id=1690059139159773&ev=PageView&noscript=1"
       <p style="color:var(--suave);margin-top:8px">Pagamento único, sem assinatura. O acesso chega por e-mail em poucos minutos.</p>
     </div>
 
+    <div class="bf-timer" style="background:#111;color:#fff;border-radius:14px;padding:16px 12px;text-align:center;margin:0 auto 28px;max-width:560px;border:2px solid #facc15">
+      <div style="font-weight:800;font-size:clamp(16px,3.6vw,20px);letter-spacing:.5px">🔥 BLACK FRIDAY ESTENDIDA</div>
+      <div style="font-size:14px;opacity:.85;margin:4px 0 10px">O preço promocional termina em:</div>
+      <div id="bfClock" style="font-family:monospace;font-weight:800;font-size:clamp(30px,8vw,42px);color:#facc15">00:00:00</div>
+    </div>
+    <script>
+    (function(){var el=document.getElementById('bfClock');function tick(){var n=new Date(),e=new Date(n);e.setHours(23,59,59,999);var d=Math.max(0,e-n),h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);el.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0')}).join(':')}tick();setInterval(tick,1000)})();
+    </script>
+
     <div class="planos">
       <div class="plano">
         <h3>Kit Básico</h3>
