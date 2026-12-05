@@ -152,7 +152,7 @@ fbq('init','1690059139159773');fbq('track','PageView');fbq('track','ViewContent'
 <div class="sticky"><a class="btn cta go" href="#">Quiero mi recetario · US$ 7</a></div>
 
 <script>
-var CHECKOUT = "https://pay.kiwify.com.br/PENDIENTE"; // TODO: link del producto
+var CHECKOUT = "https://pay.kiwify.com/Zl6svPh";
 document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT});
 document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){if(a.classList.contains('go')&&window.fbq)fbq('track','InitiateCheckout',{value:7,currency:'USD'})})});
 (function(){function t(){var n=new Date(),e=new Date(n);e.setHours(23,59,59,999);var d=Math.max(0,e-n),s=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(function(x){return String(x).padStart(2,'0')}).join(':');['t1','t2'].forEach(function(i){var el=document.getElementById(i);if(el)el.textContent=s})}t();setInterval(t,1000)})();
