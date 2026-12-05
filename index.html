@@ -225,14 +225,12 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1690059139159773&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8HS3CPC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M8HS3CPC');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8HS3CPC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="topbar">OFERTA DE LANÇAMENTO · ACESSO IMEDIATO POR E-MAIL</div>
 
@@ -571,8 +569,24 @@ document.querySelectorAll('[data-checkout]').forEach(function(a){
 document.querySelectorAll('a.btn').forEach(function(a){
   a.addEventListener('click', function(){
     if (window.fbq) fbq('track','InitiateCheckout');
+    dataLayer.push({event:'clique_checkout', plano:a.getAttribute('data-checkout')||'', botao:(a.innerText||'').trim().slice(0,60)});
   });
 });
+
+/* eventos de engajamento para o GTM/GA4 */
+(function(){
+  var marcas=[25,50,75,90], feitas={};
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement, pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);
+    marcas.forEach(function(m){ if(pct>=m && !feitas[m]){ feitas[m]=1; dataLayer.push({event:'rolagem', percentual:m}); } });
+  },{passive:true});
+  var oferta=document.querySelector('.planos');
+  if(oferta && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ dataLayer.push({event:'viu_oferta'}); io.disconnect(); } },{threshold:.3});
+    io.observe(oferta);
+  }
+  [15,30,60].forEach(function(t){ setTimeout(function(){ dataLayer.push({event:'tempo_na_pagina', segundos:t}); }, t*1000); });
+})();
 </script>
 </body>
 </html>
