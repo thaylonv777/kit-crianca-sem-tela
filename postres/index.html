@@ -152,8 +152,8 @@ fbq('init','1560831329202195');fbq('track','PageView');fbq('track','ViewContent'
 <div class="sticky"><a class="btn cta go" href="#">Quiero mi recetario · US$ 5</a></div>
 
 <script>
-var CHECKOUT = "https://pay.hotmart.com/A108807635T";
-document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT});
+var CHECKOUT = "https://pay.hotmart.com/A108807635T?checkoutMode=10";
+var qs=location.search.replace(/^\?/,'');document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT+(qs?'&'+qs:'')});
 document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){if(a.classList.contains('go')&&window.fbq)fbq('track','InitiateCheckout',{value:5,currency:'USD'})})});
 (function(){function t(){var n=new Date(),e=new Date(n);e.setHours(23,59,59,999);var d=Math.max(0,e-n),s=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(function(x){return String(x).padStart(2,'0')}).join(':');['t1','t2'].forEach(function(i){var el=document.getElementById(i);if(el)el.textContent=s})}t();setInterval(t,1000)})();
 </script>
