@@ -568,11 +568,18 @@ document.querySelectorAll('[data-checkout]').forEach(function(a){
   a.href = qs ? destino + (destino.indexOf('?')>-1?'&':'?') + qs : destino;
 });
 
-/* evento de clique no botão, para o pixel */
-document.querySelectorAll('a.btn').forEach(function(a){
+/* InitiateCheckout so nos botoes que levam ao checkout */
+document.querySelectorAll('a.btn[data-checkout]').forEach(function(a){
   a.addEventListener('click', function(){
     if (window.fbq) fbq('track','InitiateCheckout');
     ev('clique_checkout',{plano:a.getAttribute('data-checkout')||'', botao:(a.innerText||'').trim().slice(0,60)});
+  });
+});
+
+/* botoes que so rolam ate a oferta: evento proprio, nunca InitiateCheckout */
+document.querySelectorAll('a.btn:not([data-checkout])').forEach(function(a){
+  a.addEventListener('click', function(){
+    ev('clique_ancora',{botao:(a.innerText||'').trim().slice(0,60)});
   });
 });
 
