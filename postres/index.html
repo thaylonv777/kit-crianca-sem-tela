@@ -157,12 +157,17 @@ function ev(n,p){gtag('event',n,p||{});}</script>
 <script>
 var CHECKOUT = "https://pay.hotmart.com/A108807635T?checkoutMode=10";
 var qs=location.search.replace(/^\?/,'');document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT+(qs?'&'+qs:'')});
-document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){if(a.classList.contains('go')&&window.fbq)fbq('track','InitiateCheckout',{value:5,currency:'USD'})})});
+var icEnviado=false;
+document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){if(a.classList.contains('go')&&!icEnviado){icEnviado=true;if(window.fbq)fbq('track','InitiateCheckout',{value:5,currency:'USD'});}})});
 (function(){function t(){var n=new Date(),e=new Date(n);e.setHours(23,59,59,999);var d=Math.max(0,e-n),s=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(function(x){return String(x).padStart(2,'0')}).join(':');['t1','t2'].forEach(function(i){var el=document.getElementById(i);if(el)el.textContent=s})}t();setInterval(t,1000)})();
 </script>
 <script>
 (function(){
-document.querySelectorAll('a.cta').forEach(function(a,i){a.addEventListener('click',function(){ev(a.classList.contains('go')?'clique_checkout':'clique_cta',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1});});});
+var ccEnviado=false;
+document.querySelectorAll('a.cta').forEach(function(a,i){a.addEventListener('click',function(){
+  if(a.classList.contains('go')){ if(ccEnviado) return; ccEnviado=true; ev('clique_checkout',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1}); }
+  else { ev('clique_cta',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1}); }
+});});
 var f={};window.addEventListener('scroll',function(){var h=document.documentElement,pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);[25,50,75,90].forEach(function(m){if(pct>=m&&!f[m]){f[m]=1;ev('rolagem',{percentual:m});}});},{passive:true});
 [15,30,60,120].forEach(function(t){setTimeout(function(){ev('tempo_na_pagina',{segundos:t});},t*1000);});
 var o=document.getElementById('oferta');if(o&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){ev('viu_oferta');io.disconnect();}},{threshold:.4});io.observe(o);}
