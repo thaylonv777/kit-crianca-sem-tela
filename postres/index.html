@@ -174,8 +174,8 @@ var o=document.getElementById('oferta');if(o&&'IntersectionObserver' in window){
 })();
 </script>
 <script>
-/* Precios exactos del checkout Hotmart (08/12/2026) */
-(function(){var P={MX:'$121,80 MXN',DO:'RD$325 DOP',PA:'B/.7,00 PAB',AR:'$9.604 ARS',CL:'$6.456 CLP',PE:'S/ 19,00 PEN',CO:'$18.487 COP',EC:'US$ 5',BO:'Bs 64,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.339 CRC',SV:'US$ 5',HN:'L144,00 HNL',PY:'₲33.239 PYG',UY:'$217 UYU'};
+/* Precios exactos del checkout Hotmart (09/12/2026) */
+(function(){var P={MX:'$121,80 MXN',DO:'RD$327 DOP',PA:'B/.7,00 PAB',AR:'$9.602 ARS',CL:'$6.456 CLP',PE:'S/ 19,00 PEN',CO:'$18.462 COP',EC:'US$ 5',BO:'Bs 64,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.334 CRC',SV:'US$ 5',HN:'L142,00 HNL',PY:'₲33.252 PYG',UY:'$219 UYU'};
 fetch('/api/geo').then(function(r){return r.json()}).then(function(d){var v=P[d.c];if(!v||v==='US$ 5')return;
 document.querySelectorAll('.lp').forEach(function(e){e.innerHTML=v+'<span style="display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:4px">equivale a US$ 5</span>';});
 document.querySelectorAll('.mini').forEach(function(e){e.innerHTML=e.innerHTML.replace('se cobra en tu moneda local','precio en tu moneda');});}).catch(function(){});})();
