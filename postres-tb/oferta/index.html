@@ -74,6 +74,8 @@ section{padding:34px 0}
 .total{margin-top:14px;background:var(--cacao);color:#FFE9D6;border-radius:18px;padding:20px 16px;text-align:center}
 .total .now{color:var(--oro)}
 .total .btn{margin-top:14px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff;color:#128C4A;border-radius:12px;padding:12px;font-weight:600;font-size:14.5px;text-decoration:none}
+.wa svg{width:20px;height:20px;fill:#25A35A}
 /* cuenta */
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
 td{padding:10px 12px;border-bottom:1px solid #F3E2D6}td:last-child{text-align:right;white-space:nowrap}
@@ -93,7 +95,7 @@ footer{text-align:center;font-size:12px;color:var(--suave);padding:24px 18px 100
 </style>
 </head>
 <body>
-<div class="bar">🧁 Precio especial para lectores · termina en <b id="t1">00:00:00</b></div>
+<div class="bar">🧁 Precio especial para quien hizo el test</div>
 
 <header class="hero"><div class="wrap">
  <div class="chip"><img src="/postres/img/f-02-mujer.webp" alt="">El recetario que usó Lucía</div>
@@ -103,7 +105,7 @@ footer{text-align:center;font-size:12px;color:var(--suave);padding:24px 18px 100
  <div class="three">
   <figure><img src="/postres/img/f-05-fresa.webp" alt=""><figcaption><small>#1</small>Cheesecake de fresa</figcaption></figure>
   <figure><img src="/postres/img/f-07-oreo.webp" alt=""><figcaption><small>#2</small>Postre de Oreo</figcaption></figure>
-  <figure><img src="/postres/img/f-01-hero.webp" alt=""><figcaption><small>#3</small>Pay de limón</figcaption></figure>
+  <figure><img src="/postres-tb/img/pay-limon.webp" alt=""><figcaption><small>#3</small>Pay de limón</figcaption></figure>
  </div>
  <div class="price"><span class="old">US$ 27</span></div>
  <div class="now lp">US$ 5</div>
@@ -142,15 +144,15 @@ footer{text-align:center;font-size:12px;color:var(--suave);padding:24px 18px 100
   <div class="item"><img src="/postres/img/b4.webp" alt=""><div><span class="tag">Bono 4</span><h3>Calendario de ventas del año</h3></div><div class="v">US$ 7</div></div>
   <div class="item"><img src="/postres/img/b5.webp" alt=""><div><span class="tag">Bono 5</span><h3>Presentación, empaques y fotos</h3></div><div class="v">US$ 7</div></div>
  </div>
- <div class="total"><div>Valor total: <span style="text-decoration:line-through">US$ 71</span></div><div style="font-size:14px;margin-top:4px">Hoy pagas solo:</div><div class="now lp">US$ 5</div><div class="mini" style="color:#FFE9D6">Pago único · acceso inmediato · termina en <b id="t2" style="color:var(--oro)">00:00:00</b></div><a class="btn go" href="#">Comprar y empezar hoy</a></div>
+ <div class="total"><div>Valor total: <span style="text-decoration:line-through">US$ 71</span></div><div style="font-size:14px;margin-top:4px">Hoy pagas solo:</div><div class="now lp">US$ 5</div><div class="mini" style="color:#FFE9D6">Pago único · acceso inmediato</div><a class="btn go" href="#">Comprar y empezar hoy</a><a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>Tengo dudas, hablar por WhatsApp</a></div>
 </div></section>
 
 <section id="cuenta"><div class="wrap">
  <div class="center rv"><div class="eyebrow">La cuenta de Lucía</div><h2>Una sola tanda ya paga el recetario</h2></div><br>
- <table class="rv"><tr><td>Cheesecake de fresa · costo por vaso</td><td>$ 36 MXN</td></tr>
- <tr><td>Precio de venta sugerido</td><td>$ 90 MXN</td></tr>
- <tr class="hl"><td>Ganancia por tanda de 8 vasos</td><td>$ 432 MXN</td></tr></table>
- <p class="mini center" style="margin-top:8px">Ejemplo con precios de referencia. Tu resultado depende de tus costos, tu precio y cuánto vendas.</p>
+ <table class="rv"><tr><td>Cheesecake de fresa · costo por vaso</td><td id="k1">$36 MXN</td></tr>
+ <tr><td>Precio de venta sugerido</td><td id="k2">$90 MXN</td></tr>
+ <tr class="hl"><td>Ganancia por tanda de 8 vasos</td><td id="k3">$432 MXN</td></tr></table>
+ <p class="mini center" style="margin-top:8px"><span id="kf">Ejemplo con precios de referencia en México.</span> Tu resultado depende de tus costos, tu precio y cuánto vendas.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -204,8 +206,19 @@ document.querySelectorAll("a.go").forEach(function(a){a.href=LINK});
 window._tfa=window._tfa||[];
 if(TABOOLA_ID){_tfa.push({notify:"event",name:"page_view",id:+TABOOLA_ID});var s=document.createElement("script");s.async=1;s.src="//cdn.taboola.com/libtrc/unip/"+TABOOLA_ID+"/tfa.js";s.id="tb_tfa_script";document.head.appendChild(s);}
 var ic=false;document.querySelectorAll("a.go").forEach(function(a){a.addEventListener("click",function(){if(ic)return;ic=true;if(TABOOLA_ID)_tfa.push({notify:"event",name:"start_checkout",id:+TABOOLA_ID});})});
-/* ===== timer, aparición y sticky ===== */
-(function(){function t(){var n=new Date(),e=new Date(n);e.setHours(23,59,59,999);var d=Math.max(0,e-n),s=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(function(x){return String(x).padStart(2,"0")}).join(":");["t1","t2"].forEach(function(i){var el=document.getElementById(i);if(el)el.textContent=s})}t();setInterval(t,1000)})();
+/* ===== WhatsApp ===== */
+var WA="555193933653";
+var ref="TB-"+(function(){try{var k="pv_sid",v=sessionStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,9);sessionStorage.setItem(k,v)}return v.slice(-6)}catch(e){return "x"}})();
+document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola 👋 Vengo del artículo de Postres en Vaso."+(nom?"\nMe llamo "+nom+".":"")+(Q.objetivo_txt?"\n"+Q.objetivo_txt+".":"")+"\nTengo una duda:\n\nRef: "+ref);
+/* ===== cuenta en moneda local (aprox.) ===== */
+var FX={MX:['$',24.36,' MXN','pesos mexicanos'],DO:['RD$',65.8,' DOP','pesos dominicanos'],PA:['US$ ',1,'','dólares'],AR:['$',1928.8,' ARS','pesos argentinos'],CL:['$',1296.4,' CLP','pesos chilenos'],PE:['S/ ',3.8,'','soles'],CO:['$',3710.8,' COP','pesos colombianos'],EC:['US$ ',1,'','dólares'],BO:['Bs ',12.8,'','bolivianos'],GT:['Q',8.4,'','quetzales'],CR:['₡',467,'','colones'],SV:['US$ ',1,'','dólares'],HN:['L',28.4,'','lempiras'],PY:['₲',6648,'','guaraníes'],UY:['$',44,' UYU','pesos uruguayos'],ES:['',0.92,' €','euros'],US:['US$ ',1,'','dólares']};
+var CUR=FX.MX,K=1;
+function money(mx,s){var v=mx*K,r;if(v>=10000)r=Math.round(v/100)*100;else if(v>=1000)r=Math.round(v/10)*10;else if(v>=50)r=Math.round(v);else r=Math.round(v*10)/10;
+ return CUR[0]+r.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:r>=1000})+((s&&CUR[2]!==' €')?'':CUR[2]);}
+function setCur(c){CUR=FX[c]||(c?FX.US:FX.MX);K=CUR[1]/24.36;}
+function cuenta(){document.getElementById("k1").textContent=money(36);document.getElementById("k2").textContent=money(90);document.getElementById("k3").textContent=money(432);}
+fetch("/api/geo").then(function(r){return r.json()}).then(function(d){if(d.c==="MX")return;setCur(d.c);cuenta();document.getElementById("kf").textContent="Ejemplo del recetario (México), convertido de forma aproximada a tu moneda.";}).catch(function(){});
+/* ===== aparición y sticky ===== */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.2});
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
 var it=document.getElementById("items");[].forEach.call(it.children,function(c,i){c.style.transitionDelay=(i*.09)+"s"});io.observe(it);

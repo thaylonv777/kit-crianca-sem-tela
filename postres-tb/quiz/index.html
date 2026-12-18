@@ -261,7 +261,7 @@ var steps = [
 ];
 var LAST_Q = steps.length-3; // índice de la última pantalla con pregunta
 /* ============ RESULTADO ============ */
-var RECS=[{n:"Cheesecake de fresa",img:"f-05-fresa.webp"},{n:"Postre de Oreo",img:"f-07-oreo.webp"},{n:"Pay de limón",img:"f-01-hero.webp"}];
+var RECS=[{n:"Cheesecake de fresa",img:"f-05-fresa.webp"},{n:"Postre de Oreo",img:"f-07-oreo.webp"},{n:"Pay de limón",img:"../img/pay-limon.webp"}];
 var FAVS = {
   cheesecakes:["Cheesecake de Oreo","Cheesecake de Lotus","Cheesecake de Nutella"],
   chocolate:["Mousse de chocolate","Postre de Ferrero","Cookies and cream"],
@@ -314,12 +314,14 @@ function render(){
     app.innerHTML = '<div class="step">'+prog()+backBtn()+
       (pre?luciaChip('Elegiste: <b>'+esc(A.objetivo_txt)+'</b>. Ahora armamos tu plan, como el de Lucía.'):"")+
       '<h2 class="q-title">¿Cómo te llamo?</h2>'+
-      '<p class="q-sub">Así armo tu plan de primera tanda a tu nombre.</p>'+
+      '<p class="q-sub">Así armo tu plan de primera tanda a tu nombre. Es opcional.</p>'+
       '<div class="field"><input id="nm" type="text" autocomplete="given-name" maxlength="40" placeholder="Tu nombre" value="'+esc(A.nombre||"")+'">'+
-      '<div class="err" id="er"></div><button class="btn btn-rose" id="ok">Continuar →</button></div></div>';
+      '<div class="err" id="er"></div><button class="btn btn-rose" id="ok">Continuar →</button>'+
+      '<button class="back" id="skip" style="align-self:center;text-decoration:underline">Prefiero seguir sin nombre</button></div></div>';
     var inp=document.getElementById("nm"), ok=function(){
       var v=inp.value.trim(); if(v.length<2){ document.getElementById("er").textContent="Escribe tu nombre para continuar."; return; }
       A.nombre=v; go(idx+1); };
+    document.getElementById("skip").onclick=function(){ A.nombre=""; go(idx+1); };
     document.getElementById("ok").onclick=ok; inp.onkeydown=function(e){ if(e.key==="Enter") ok(); };
     setTimeout(function(){ try{inp.focus({preventScroll:true})}catch(e){} },250);
   }
@@ -376,7 +378,7 @@ function render(){
   }
   else if(s.type==="loading"){
     var L=["Revisando tus respuestas","Eligiendo tus 3 primeros postres","Sumando tus sabores favoritos","Armando tu plan de 3 días"];
-    app.innerHTML = '<div class="step">'+prog()+'<div class="loading"><div class="spinner"></div><p class="l">Armando tu plan, '+esc(nom())+'…</p>'+
+    app.innerHTML = '<div class="step">'+prog()+'<div class="loading"><div class="spinner"></div><p class="l">Armando tu plan'+(nom()?", "+esc(nom()):"")+'…</p>'+
       '<ul class="steps3">'+L.map(function(t){return '<li><i>✓</i>'+t+'</li>'}).join("")+'</ul></div></div>';
     var lis=app.querySelectorAll(".steps3 li"),k=0;
     var t=setInterval(function(){ if(lis[k]) lis[k].classList.add("ok"); k++; },700);
@@ -394,9 +396,9 @@ function renderResult(){
     : "Sirves tu tanda y dejas que la familia elija su favorito.";
   app.innerHTML = '<div class="step">'+
     '<span class="seal">✓ Tu plan está listo</span>'+
-    '<h1 class="r-title">'+esc(nom())+', esta es tu primera tanda</h1>'+
+    '<h1 class="r-title">'+(nom()?esc(nom())+", esta":"Esta")+' es tu primera tanda</h1>'+
     '<p class="perfil">Tu perfil: <b>'+perfil()+'</b></p>'+
-    '<div class="three">'+RECS.map(function(r,i){return '<figure><img src="'+IMG+r.img+'" alt=""><figcaption><small>#'+(i+1)+'</small>'+r.n+'</figcaption></figure>'}).join("")+'</div>'+
+    '<div class="three">'+RECS.map(function(r,i){return '<figure><img src="'+(r.img.indexOf("/")>-1?r.img:IMG+r.img)+'" alt=""><figcaption><small>#'+(i+1)+'</small>'+r.n+'</figcaption></figure>'}).join("")+'</div>'+
     '<p class="q-sub" style="text-align:center;margin-top:0">Las 3 con las que recomienda empezar el recetario: <b>las más vendidas y las más fáciles</b>.</p>'+
     '<div class="plan"><div class="hd">Tu plan de 3 días</div>'+
       '<div class="d"><span class="ic">🛒</span><div><b>Día 1 · Compras</b><p>Ingredientes de supermercado para 8 vasos de cada sabor.</p></div></div>'+

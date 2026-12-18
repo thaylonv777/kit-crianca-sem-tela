@@ -203,15 +203,15 @@ figcaption{font:400 12.5px/1.45 Poppins,sans-serif;color:var(--soft);margin-top:
  <div class="calc rv" id="calc">
   <div class="t">Haz la cuenta</div>
   <h3>Cheesecake de fresa · tanda de 8 vasos</h3>
-  <p class="s">Costo por vaso del ejemplo: <b>$36</b> (pesos mexicanos)</p>
+  <p class="s">Costo por vaso del ejemplo: <b id="c0">$36</b> (<span id="cn">pesos mexicanos</span>)</p>
   <input type="range" id="pr" min="50" max="120" step="5" value="90" aria-label="Precio de venta por vaso">
-  <div class="row"><span>$50</span><span>Precio por vaso: <b id="pv" style="color:#fff">$90</b></span><span>$120</span></div>
+  <div class="row"><span id="mn">$50</span><span>Precio por vaso: <b id="pv" style="color:#fff">$90</b></span><span id="mxx">$120</span></div>
   <div class="out">
    <div><b id="o1">$54</b>ganancia por vaso</div>
    <div class="g"><b id="o2">$432</b>ganancia por tanda</div>
    <div><b id="o3">2,5×</b>sobre el costo</div>
   </div>
-  <p class="fine">Ejemplo del recetario con precios de referencia en México. Tu resultado depende de tus costos, tu precio y de cuánto vendas.</p>
+  <p class="fine" id="fine">Ejemplo del recetario con precios de referencia en México. Tu resultado depende de tus costos, tu precio y de cuánto vendas.</p>
  </div>
 
  <h2>De dónde salieron las recetas</h2>
@@ -281,11 +281,20 @@ function day(i){tabs.forEach(function(t,j){t.classList.toggle("on",j==i)});panel
 tabs.forEach(function(t){t.onclick=function(){day(+t.dataset.d)}});
 document.querySelectorAll(".next").forEach(function(b){b.onclick=function(){var g=b.dataset.go;if(g==="calc")document.getElementById("calc").scrollIntoView({behavior:"smooth",block:"center"});else day(+g)}});
 
-/* calculadora */
+/* calculadora (ejemplo del recetario en MXN, convertido aprox. a la moneda del visitante) */
+var FX={MX:['$',24.36,' MXN','pesos mexicanos'],DO:['RD$',65.8,' DOP','pesos dominicanos'],PA:['US$ ',1,'','dólares'],AR:['$',1928.8,' ARS','pesos argentinos'],CL:['$',1296.4,' CLP','pesos chilenos'],PE:['S/ ',3.8,'','soles'],CO:['$',3710.8,' COP','pesos colombianos'],EC:['US$ ',1,'','dólares'],BO:['Bs ',12.8,'','bolivianos'],GT:['Q',8.4,'','quetzales'],CR:['₡',467,'','colones'],SV:['US$ ',1,'','dólares'],HN:['L',28.4,'','lempiras'],PY:['₲',6648,'','guaraníes'],UY:['$',44,' UYU','pesos uruguayos'],ES:['',0.92,' €','euros'],US:['US$ ',1,'','dólares']};
+var CUR=FX.MX,K=1;
+function money(mx,s){var v=mx*K,r;if(v>=10000)r=Math.round(v/100)*100;else if(v>=1000)r=Math.round(v/10)*10;else if(v>=50)r=Math.round(v);else r=Math.round(v*10)/10;
+ return CUR[0]+r.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:r>=1000})+((s&&CUR[2]!==' €')?'':CUR[2]);}
+function setCur(c){CUR=FX[c]||(c?FX.US:FX.MX);K=CUR[1]/24.36;}
 var pr=document.getElementById("pr"),C=36;
-function calc(){var v=+pr.value,g=v-C;document.getElementById("pv").textContent="$"+v;document.getElementById("o1").textContent="$"+g;
- document.getElementById("o2").textContent="$"+g*8;document.getElementById("o3").textContent=(v/C).toFixed(1).replace(".",",")+"×";}
+function $(i){return document.getElementById(i)}
+function calc(){var v=+pr.value,g=v-C;$("pv").textContent=money(v,1);$("o1").textContent=money(g,1);
+ $("o2").textContent=money(g*8,1);$("o3").textContent=(v/C).toFixed(1).replace(".",",")+"×";
+ $("c0").textContent=money(C);$("cn").textContent=CUR[3];$("mn").textContent=money(50,1);$("mxx").textContent=money(120,1);}
 pr.oninput=calc;calc();
+fetch("/api/geo").then(function(r){return r.json()}).then(function(d){if(d.c==="MX")return;setCur(d.c);calc();
+ $("fine").textContent="Ejemplo del recetario (precios de referencia en México), convertido de forma aproximada a tu moneda. Tu resultado depende de tus costos, tu precio y de cuánto vendas.";}).catch(function(){});
 
 /* puntos de las galerías */
 function dots(sw,dt){var s=document.getElementById(sw),d=document.getElementById(dt),n=s.children.length;
