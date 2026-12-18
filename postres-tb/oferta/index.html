@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu primera tanda · Mi Negocio de Postres en Vaso</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#E8566C;--rosa-d:#C63F56;--rosa2:#FCE3E7;--cacao:#4A2C2A;--crema:#FFFBF5;--oro:#F2B544;--verde:#2FA35A;--txt:#3B2522;--suave:#7c6259;--line:#F3D9C9}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:16px/1.55 Poppins,system-ui,sans-serif;color:var(--txt);background:var(--crema);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Lora,serif;color:var(--cacao);line-height:1.18}
+h1{font-size:clamp(27px,7vw,36px)}h2{font-size:clamp(23px,6vw,30px);margin-bottom:12px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+section{padding:34px 0}
+.alt{background:#fff}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:6px}
+.center{text-align:center}
+.bar{background:var(--cacao);color:#fff;text-align:center;padding:8px 10px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:10}
+.bar b{color:var(--oro);font-family:monospace;font-size:15px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.19,1,.22,1)}.rv.on{opacity:1;transform:none}
+/* hero */
+.hero{background:linear-gradient(165deg,#FCE3E7,#FFF3DE 60%,var(--crema));padding:22px 0 30px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:12.5px;font-weight:600;color:var(--suave);margin-bottom:12px}
+.chip img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:center 18%}
+.hero p.lead{font-size:16px;color:#5b4039;margin:10px 0 16px}
+.himg{position:relative;margin:0 0 16px}
+.himg img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 18px 40px -16px #4a2c2a66}
+.badge{position:absolute;right:10px;bottom:-14px;background:var(--rosa);color:#fff;border-radius:50%;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:12px;line-height:1.2;box-shadow:0 10px 24px #e8566c66;transform:rotate(-8deg);animation:bob 3s ease-in-out infinite}
+.badge b{font-size:20px}
+@keyframes bob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-8deg) translateY(-5px)}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 16px}
+.three figure{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px #4a2c2a80}
+.three img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.three figcaption{font-size:11.5px;font-weight:600;padding:6px 5px 8px;text-align:center;line-height:1.25}
+.three figcaption small{display:block;color:var(--rosa);font-weight:700}
+.price{display:flex;align-items:baseline;gap:12px;justify-content:center;margin:4px 0 2px}
+.old{text-decoration:line-through;color:#a08880;font-size:20px}
+.now{font-size:42px;font-weight:800;color:var(--rosa);line-height:1.1;text-align:center}
+.mini{font-size:13px;color:var(--suave)}
+.btn{display:block;width:100%;background:var(--verde);color:#fff;text-align:center;font-weight:800;font-size:17px;padding:17px 18px;border-radius:14px;text-decoration:none;box-shadow:0 7px 0 #1f7a41,0 14px 26px #2fa35a55;text-transform:uppercase;letter-spacing:.4px;transition:transform .1s}
+.btn small{display:block;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.9}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #1f7a41}
+.pulse{animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:12.5px;color:#5b4039}
+/* frena */
+.fix{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.fix .q{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--cacao);margin-bottom:8px}
+.fix .q i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:#F6D5D9;color:var(--rosa-d);display:flex;align-items:center;justify-content:center;font-size:13px}
+.fix p{font-size:14.5px;color:#5b4039}
+.fix b{color:var(--cacao)}
+/* días */
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px}
+.day img{width:76px;height:76px;object-fit:cover;border-radius:12px}
+.day b{display:block;color:var(--cacao)}
+.day p{font-size:13.5px;color:#5b4039}
+/* peek */
+.peek{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none}
+.peek::-webkit-scrollbar{display:none}
+.peek img{flex:none;width:58%;scroll-snap-align:center;border-radius:10px;box-shadow:0 8px 20px -10px #4a2c2a66;pointer-events:none}
+/* items */
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;opacity:0;transform:translateX(-12px);transition:.5s}
+.items.on .item{opacity:1;transform:none}
+.item img{width:58px;border-radius:6px}
+.item h3{font:600 14px/1.3 Poppins,sans-serif;color:var(--cacao)}
+.item .tag{display:inline-block;background:var(--rosa2);color:#9E2F44;font-size:10.5px;font-weight:700;border-radius:20px;padding:1px 8px;margin-bottom:2px}
+.item .v{font-size:13px;font-weight:700;color:#a08880;text-decoration:line-through;white-space:nowrap}
+.total{margin-top:14px;background:var(--cacao);color:#FFE9D6;border-radius:18px;padding:20px 16px;text-align:center}
+.total .now{color:var(--oro)}
+.total .btn{margin-top:14px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff;color:#128C4A;border-radius:12px;padding:12px;font-weight:600;font-size:14.5px;text-decoration:none}
+.wa svg{width:20px;height:20px;fill:#25A35A}
+/* cuenta */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+td{padding:10px 12px;border-bottom:1px solid #F3E2D6}td:last-child{text-align:right;white-space:nowrap}
+tr.hl td{background:#FFF6E3;font-weight:700;color:var(--cacao)}
+/* garantía */
+.guar{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:#fff;border:2px dashed var(--oro);border-radius:18px;padding:16px}
+.seal{width:84px;height:84px;border-radius:50%;background:var(--oro);color:var(--cacao);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;font-size:12px}
+.seal b{font-size:32px}
+.guar h3{font-size:18px;margin-bottom:4px}.guar p{font-size:14px;color:#5b4039}
+details{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer;font-size:15px}
+details p{font-size:14px;color:#5b4039;margin-top:6px}
+footer{text-align:center;font-size:12px;color:var(--suave);padding:24px 18px 100px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 20px #0002;padding:10px 14px;z-index:20;transform:translateY(110%);transition:transform .4s cubic-bezier(.19,1,.22,1)}
+.sticky.on{transform:none}
+.sticky .btn{font-size:15px;padding:13px;max-width:560px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="bar">🧁 Precio especial para quien hizo el test</div>
+
+<header class="hero"><div class="wrap">
+ <div class="chip"><img src="/postres/img/f-02-mujer.webp" alt="">El recetario que usó Lucía</div>
+ <h1 id="h1">Tu primera tanda de postres en vaso empieza aquí</h1>
+ <p class="lead" id="lead"><b>109 recetas en gramos</b> (100 sin horno), cuánto cobrar por vaso y los mensajes listos para vender por WhatsApp.</p>
+ <div class="eyebrow center">Tus 3 primeros postres</div>
+ <div class="three">
+  <figure><img src="/postres/img/f-05-fresa.webp" alt=""><figcaption><small>#1</small>Cheesecake de fresa</figcaption></figure>
+  <figure><img src="/postres/img/f-07-oreo.webp" alt=""><figcaption><small>#2</small>Postre de Oreo</figcaption></figure>
+  <figure><img src="/postres-tb/img/pay-limon.webp" alt=""><figcaption><small>#3</small>Pay de limón</figcaption></figure>
+ </div>
+ <div class="price"><span class="old">US$ 27</span></div>
+ <div class="now lp">US$ 5</div>
+ <p class="mini center" style="margin:2px 0 14px">Pago único · se cobra en tu moneda local · acceso inmediato</p>
+ <a class="btn go pulse" href="#">Quiero mi recetario<small>Las 109 recetas + 5 bonos</small></a>
+ <div class="trust"><span>✓ Pago seguro Hotmart</span><span>✓ Llega a tu correo</span><span>✓ Garantía de 7 días</span></div>
+</div></header>
+
+<section id="fsec" style="display:none"><div class="wrap rv">
+ <div class="eyebrow">Lo que te frena</div>
+ <div class="fix"><div class="q"><i>!</i><span id="fq"></span></div><p id="fa"></p></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="center rv"><div class="eyebrow">El mismo plan de Lucía</div><h2>Tu primera tanda en 3 días</h2></div>
+ <div class="days rv">
+  <div class="day"><img src="/postres/img/f-04-bandeja.webp" alt=""><div><b>Día 1 · Compras</b><p>Ingredientes de supermercado para 3 sabores, con las cantidades exactas.</p></div></div>
+  <div class="day"><img src="/postres/img/f-03-manos.webp" alt=""><div><b>Día 2 · Preparas</b><p>Base, crema y topping. 8 vasos de cada sabor, al refri.</p></div></div>
+  <div class="day"><img src="/postres/img/f-08-entrega.webp" alt=""><div><b id="d3t">Día 3 · Vendes</b><p id="d3p">Estado de WhatsApp, mensajes listos y entrega en tu círculo.</p></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="center rv"><div class="eyebrow">Mira por dentro</div><h2>Así viene cada receta</h2><p class="mini">Ingredientes en gramos, paso a paso, tip para vender y espacio para tu costo.</p></div><br>
+ <div class="peek"><img src="/postres/img/receta1.webp" alt="Página de receta"><img src="/postres/img/precio.webp" alt="Cuánto cobrar"><img src="/postres/img/receta2.webp" alt="Página de receta"></div>
+ <p class="mini center">Desliza →</p>
+</div></section>
+
+<section class="alt" id="oferta"><div class="wrap">
+ <div class="center rv"><div class="eyebrow">Todo lo que recibes</div><h2>Recetario completo + 5 bonos</h2></div>
+ <div class="items" id="items">
+  <div class="item"><img src="/postres/img/cover.webp" alt=""><div><span class="tag">Principal</span><h3>Mi Negocio de Postres en Vaso · 109 recetas</h3></div><div class="v">US$ 27</div></div>
+  <div class="item"><img src="/postres/img/planilla.webp" alt=""><div><span class="tag">Bono 1</span><h3>Planilla de costos y ventas</h3></div><div class="v">US$ 12</div></div>
+  <div class="item"><img src="/postres/img/b2.webp" alt=""><div><span class="tag">Bono 2</span><h3>36 mensajes listos para vender</h3></div><div class="v">US$ 9</div></div>
+  <div class="item"><img src="/postres/img/b3.webp" alt=""><div><span class="tag">Bono 3</span><h3>Etiquetas y carta para imprimir</h3></div><div class="v">US$ 9</div></div>
+  <div class="item"><img src="/postres/img/b4.webp" alt=""><div><span class="tag">Bono 4</span><h3>Calendario de ventas del año</h3></div><div class="v">US$ 7</div></div>
+  <div class="item"><img src="/postres/img/b5.webp" alt=""><div><span class="tag">Bono 5</span><h3>Presentación, empaques y fotos</h3></div><div class="v">US$ 7</div></div>
+ </div>
+ <div class="total"><div>Valor total: <span style="text-decoration:line-through">US$ 71</span></div><div style="font-size:14px;margin-top:4px">Hoy pagas solo:</div><div class="now lp">US$ 5</div><div class="mini" style="color:#FFE9D6">Pago único · acceso inmediato</div><a class="btn go" href="#">Comprar y empezar hoy</a><a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>Tengo dudas, hablar por WhatsApp</a></div>
+</div></section>
+
+<section id="cuenta"><div class="wrap">
+ <div class="center rv"><div class="eyebrow">La cuenta de Lucía</div><h2>Una sola tanda ya paga el recetario</h2></div><br>
+ <table class="rv"><tr><td>Cheesecake de fresa · costo por vaso</td><td id="k1">$36 MXN</td></tr>
+ <tr><td>Precio de venta sugerido</td><td id="k2">$90 MXN</td></tr>
+ <tr class="hl"><td>Ganancia por tanda de 8 vasos</td><td id="k3">$432 MXN</td></tr></table>
+ <p class="mini center" style="margin-top:8px"><span id="kf">Ejemplo con precios de referencia en México.</span> Tu resultado depende de tus costos, tu precio y cuánto vendas.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="guar rv"><div class="seal"><b>7</b>DÍAS</div><div><h3>Garantía total de 7 días</h3><p>Si sientes que no es para ti, pides el reembolso y te devolvemos el 100 %. Sin preguntas.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="center">Preguntas frecuentes</h2>
+ <details><summary>¿Necesito horno?</summary><p>No. 100 de las 109 recetas son sin horno.</p></details>
+ <details><summary>¿Cómo recibo el material?</summary><p>Al confirmar el pago te llega un correo con el acceso al recetario y los 5 bonos en PDF y Excel.</p></details>
+ <details><summary>¿Es un pago único?</summary><p>Sí. Pagas una sola vez y el material es tuyo para siempre.</p></details>
+ <details><summary>¿Lo puedo ver en el celular?</summary><p>Sí. En celular, tablet o computadora, y lo puedes imprimir.</p></details>
+ <br><a class="btn go" href="#">Quiero mi recetario · <span class="lpi">US$ 5</span></a>
+</div></section>
+
+<footer>© 2026 Mi Negocio de Postres en Vaso · Uso personal. Prohibida su reventa o distribución.<br>Lucía es un personaje ilustrativo; imágenes ilustrativas. Los resultados dependen de cada persona.</footer>
+<div class="sticky" id="sticky"><a class="btn go" href="#">Quiero mi recetario · <span class="lpi">US$ 5</span></a></div>
+
+<script>
+/* ===== CONFIG ===== */
+var CHECKOUT = "https://pay.hotmart.com/A108807635T?checkoutMode=10";
+var TABOOLA_ID = ""; // ID del píxel de Taboola (vacío = apagado)
+/* ===== datos del quiz y UTM ===== */
+var Q={},U={};
+try{Q=JSON.parse(sessionStorage.getItem("tb_quiz")||"{}")}catch(e){}
+try{U=JSON.parse(sessionStorage.getItem("tb_utm")||"{}")}catch(e){}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var nom=Q.nombre?Q.nombre.trim().split(/\s+/)[0]:"";
+var vende=Q.objetivo==="vender"||Q.objetivo==="ya_vendo";
+if(nom){document.getElementById("h1").innerHTML=esc(nom)+", tu primera tanda de postres en vaso empieza aquí";}
+if(Q.objetivo==="familia"){document.getElementById("d3t").textContent="Día 3 · Compartes";document.getElementById("d3p").textContent="Sirves tu tanda y la familia elige su favorito.";}
+var FRENO={
+ que_vender:"El recetario te dice <b>con cuáles 3 empezar</b> (las más vendidas y las más fáciles) y trae un <b>calendario de ventas</b> con qué ofrecer en cada fecha.",
+ cobrar:"Cada receta trae su tabla <b>“Mi costo”</b> y la regla <b>costo por vaso × 2,5</b>. La planilla de regalo hace la cuenta por ti.",
+ clientes:"No necesitas seguidores: empiezas por <b>tu círculo</b> con <b>36 mensajes listos</b> para tu estado de WhatsApp y tus contactos.",
+ miedo:"Todo va <b>en gramos y paso a paso</b>, y cada receta rinde 8 vasos. El plan sugiere una <b>tanda de prueba</b> primero.",
+ elegir:"Las 109 recetas vienen en <b>10 categorías</b> y el recetario te dice <b>por cuáles 3 empezar</b>.",
+ tiempo:"<b>100 de las 109 son sin horno</b>: se arman en el vaso y van al refri. Una tanda son 8 vasos.",
+ ingredientes:"Son <b>ingredientes de supermercado</b>, con una tabla de sus nombres en México, Colombia, Perú, Chile, Argentina y más."
+};
+if(Q.freno&&FRENO[Q.freno]){document.getElementById("fsec").style.display="";document.getElementById("fq").textContent=Q.freno_txt||"";document.getElementById("fa").innerHTML=FRENO[Q.freno];}
+if(!vende&&Q.objetivo){document.getElementById("cuenta").style.display="none";}
+/* ===== checkout con UTM + origen ===== */
+var ex=[];Object.keys(U).forEach(function(n){if(/^utm_/.test(n)&&U[n])ex.push(n+"="+encodeURIComponent(U[n]))});
+if(!U.utm_source)ex.push("utm_source=taboola");
+ex.push("src=taboola-advertorial");
+ex.push("sck="+encodeURIComponent(["tb",U.site||"",U.campaign_item_id||"",U.tblci||U.click_id||""].join("|")));
+var LINK=CHECKOUT+"&"+ex.join("&");
+document.querySelectorAll("a.go").forEach(function(a){a.href=LINK});
+/* ===== eventos ===== */
+window._tfa=window._tfa||[];
+if(TABOOLA_ID){_tfa.push({notify:"event",name:"page_view",id:+TABOOLA_ID});var s=document.createElement("script");s.async=1;s.src="//cdn.taboola.com/libtrc/unip/"+TABOOLA_ID+"/tfa.js";s.id="tb_tfa_script";document.head.appendChild(s);}
+var ic=false;document.querySelectorAll("a.go").forEach(function(a){a.addEventListener("click",function(){if(ic)return;ic=true;if(TABOOLA_ID)_tfa.push({notify:"event",name:"start_checkout",id:+TABOOLA_ID});})});
+/* ===== WhatsApp ===== */
+var WA="555193933653";
+var ref="TB-"+(function(){try{var k="pv_sid",v=sessionStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,9);sessionStorage.setItem(k,v)}return v.slice(-6)}catch(e){return "x"}})();
+document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola 👋 Vengo del artículo de Postres en Vaso."+(nom?"\nMe llamo "+nom+".":"")+(Q.objetivo_txt?"\n"+Q.objetivo_txt+".":"")+"\nTengo una duda:\n\nRef: "+ref);
+/* ===== cuenta en moneda local (aprox.) ===== */
+var FX={MX:['$',24.36,' MXN','pesos mexicanos'],DO:['RD$',65.8,' DOP','pesos dominicanos'],PA:['US$ ',1,'','dólares'],AR:['$',1928.8,' ARS','pesos argentinos'],CL:['$',1296.4,' CLP','pesos chilenos'],PE:['S/ ',3.8,'','soles'],CO:['$',3710.8,' COP','pesos colombianos'],EC:['US$ ',1,'','dólares'],BO:['Bs ',12.8,'','bolivianos'],GT:['Q',8.4,'','quetzales'],CR:['₡',467,'','colones'],SV:['US$ ',1,'','dólares'],HN:['L',28.4,'','lempiras'],PY:['₲',6648,'','guaraníes'],UY:['$',44,' UYU','pesos uruguayos'],ES:['',0.92,' €','euros'],US:['US$ ',1,'','dólares']};
+var CUR=FX.MX,K=1;
+function money(mx,s){var v=mx*K,r;if(v>=10000)r=Math.round(v/100)*100;else if(v>=1000)r=Math.round(v/10)*10;else if(v>=50)r=Math.round(v);else r=Math.round(v*10)/10;
+ return CUR[0]+r.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:r>=1000})+((s&&CUR[2]!==' €')?'':CUR[2]);}
+function setCur(c){CUR=FX[c]||(c?FX.US:FX.MX);K=CUR[1]/24.36;}
+function cuenta(){document.getElementById("k1").textContent=money(36);document.getElementById("k2").textContent=money(90);document.getElementById("k3").textContent=money(432);}
+fetch("/api/geo").then(function(r){return r.json()}).then(function(d){if(d.c==="MX")return;setCur(d.c);cuenta();document.getElementById("kf").textContent="Ejemplo del recetario (México), convertido de forma aproximada a tu moneda.";}).catch(function(){});
+/* ===== aparición y sticky ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var it=document.getElementById("items");[].forEach.call(it.children,function(c,i){c.style.transitionDelay=(i*.09)+"s"});io.observe(it);
+var st=document.getElementById("sticky");addEventListener("scroll",function(){st.classList.toggle("on",scrollY>innerHeight*.9)},{passive:true});
+/* ===== precio en moneda local (mismos valores del checkout Hotmart, 15/12/2026) ===== */
+(function(){var P={MX:'$121,80 MXN',DO:'RD$329 DOP',PA:'B/.7,00 PAB',AR:'$9.644 ARS',CL:'$6.482 CLP',PE:'S/ 19,00 PEN',CO:'$18.554 COP',EC:'US$ 5',BO:'Bs 64,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.335 CRC',SV:'US$ 5',HN:'L142,00 HNL',PY:'₲33.240 PYG',UY:'$220 UYU'};
+fetch('/api/geo').then(function(r){return r.json()}).then(function(d){var v=P[d.c];if(!v||v==='US$ 5')return;
+document.querySelectorAll('.lp').forEach(function(e){e.innerHTML=v+'<span style="display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px">equivale a US$ 5</span>';});
+document.querySelectorAll('.lpi').forEach(function(e){e.textContent=v});}).catch(function(){});})();
+</script>
+</body>
+</html>
