@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ocho vasos, tres días: cómo se arma una primera tanda de postres para vender desde casa</title>
 <meta name="description" content="Contenido patrocinado. La historia de una primera tanda de 8 postres en vaso: qué comprar, cómo prepararla y cómo venderla en tu círculo.">
 <meta name="robots" content="noindex, nofollow">
@@ -114,16 +114,16 @@ figcaption{font:400 12.5px/1.45 Poppins,sans-serif;color:var(--soft);margin-top:
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #F0D9CF;border-radius:14px;padding:14px;font:500 15px Poppins,sans-serif;color:var(--ink);cursor:pointer;margin-bottom:9px;transition:transform .15s,border-color .15s;text-decoration:none}
 .opt .em{flex:none;width:36px;height:36px;border-radius:10px;background:var(--rose-l);display:flex;align-items:center;justify-content:center;font-size:19px}
 .opt .ar{margin-left:auto;color:var(--rose);font-weight:700;transition:transform .2s}
-.opt:hover,.opt:active{border-color:var(--rose)}
-.opt:hover .ar{transform:translateX(4px)}
+.opt:active{border-color:var(--rose)}
+@media(hover:hover){.opt:hover{border-color:var(--rose)}.opt:hover .ar{transform:translateX(4px)}}
 .bridge .mt{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-top:6px}
 .wig{animation:wig 3.2s ease-in-out infinite}
 @media(max-width:400px){.mast small{display:none}}
 @keyframes wig{0%,86%,100%{transform:none}90%{transform:translateX(3px)}94%{transform:translateX(-3px)}}
 /* pie */
-.disc{font:400 12px/1.6 Poppins,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:34px;padding:18px 0 90px}
+.disc{font:400 12px/1.6 Poppins,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:34px;padding:18px 0 170px}
 /* botón flotante */
-.float{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--choc);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;font:500 13.5px/1.3 Poppins,sans-serif;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.19,1,.22,1);max-width:640px;margin:0 auto}
+.float{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:var(--choc);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;font:500 13.5px/1.3 Poppins,sans-serif;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.19,1,.22,1);max-width:640px;margin:0 auto}
 .float.on{transform:none}
 .float a{margin-left:auto;flex:none;background:var(--rose);color:#fff;text-decoration:none;font-weight:600;border-radius:11px;padding:11px 14px}
 </style>
@@ -258,7 +258,7 @@ figcaption{font:400 12.5px/1.45 Poppins,sans-serif;color:var(--soft);margin-top:
  <div class="disc">Este es un <b>contenido patrocinado</b> de Mi Negocio de Postres en Vaso, un recetario digital de uso personal. Lucía es un personaje ilustrativo y las imágenes son ilustrativas. Los valores son un ejemplo de referencia; los resultados dependen de cada persona.</div>
 </main>
 
-<div class="float" id="float"><span>¿Con qué 3 postres empezarías tú?</span><a href="#quiz">Hacer el test</a></div>
+<div class="float" id="float"><span>¿Con qué 3 postres empezarías tú?</span><a href="quiz/">Hacer el test</a></div>
 
 <script>
 /* UTM y click id de Taboola: se guardan al entrar y viajan hasta el checkout */
