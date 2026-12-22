@@ -61,10 +61,16 @@ function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}</script>
 .sticky a,.float a{touch-action:manipulation}
 /* Fondo del botón flotante: vidrio esmerilado con borde superior difuminado; sin soporte de blur, crema casi opaco */
 .sticky{background:none;box-shadow:none}
-.sticky::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-26px;bottom:-140px;pointer-events:none;background:rgba(255,255,255,.94);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sticky::before{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}}
+.sticky::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-26px;bottom:0;pointer-events:none;background:rgba(255,255,255,.94);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sticky::before{background:linear-gradient(to bottom,rgba(255,255,255,.4),rgba(255,255,255,.55) 60%,rgb(255,255,255));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}}
 html.ios-safari,html.ios-safari body{height:100%;overflow:hidden}
-html.ios-safari{background:#fff}
+html.ios-safari{background:var(--v2)}
+html.ios-safari body{background-image:linear-gradient(var(--v2),var(--v2));background-size:100% 4px;background-repeat:no-repeat}
+/* Safari 26 pinta su barra con el color del elemento fijo pegado al borde: esta tira lisa evita que tome el verde del botón */
+.tinte{display:none}
+html.ios-safari .tinte{display:block;position:fixed;left:0;right:0;bottom:0;height:12px;background-color:#fff;z-index:60}
+html.ios-safari .sticky{padding-bottom:22px}
+html.ios-safari .sticky .btn{box-shadow:0 8px 0 #145a37}
 html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;overscroll-behavior-y:contain}
 </style>
 <script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>
@@ -158,6 +164,7 @@ html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavio
 <footer>© 2026 Mesa Sin Azúcar · Material para uso personal. Prohibida su reventa o distribución.<br><br>Este sitio ofrece recetas de cocina y no sustituye el asesoramiento médico. No diagnostica, trata ni cura ninguna enfermedad. Consulta a tu médico o nutricionista para un plan personalizado.<br><br>Este sitio no forma parte de Meta Platforms, Inc. ni de Facebook o Instagram, y no está respaldado por Meta de ninguna manera.</footer>
 </div><!-- /#pg -->
 <div class="sticky"><a class="btn cta go" href="https://pay.hotmart.com/F108848624H?checkoutMode=10">Comprar ahora · US$ 3,90</a></div>
+<div class="tinte" aria-hidden="true"></div>
 
 <script>
 var CHECKOUT = "https://pay.hotmart.com/F108848624H?checkoutMode=10";
