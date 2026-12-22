@@ -57,6 +57,14 @@ fbq('init','1560831329202195');fbq('track','PageView');fbq('track','ViewContent'
 <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NKRV9995"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-NKRV9995');
 function ev(n,p){gtag('event',n,p||{});}</script>
+<style>
+/* Safari de iPhone: el primer toque en los últimos 44px de la pantalla abre la barra del navegador y no llega al botón. Por eso el botón flota más arriba. */
+.sticky a,.float a{touch-action:manipulation}
+html.ios-safari .sticky{bottom:60px;padding-top:0;padding-bottom:0;background:none;border:0;box-shadow:none;pointer-events:none}
+html.ios-safari .sticky .btn{pointer-events:auto}
+html.ios-safari .float{bottom:60px}
+</style>
+<script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>
 </head>
 <body>
 <div class="bar">🔥 Precio de lanzamiento · termina en <b id="t1">00:00:00</b></div>
@@ -205,6 +213,15 @@ if(t.img){var i=document.createElement('img');i.src=t.img;i.alt='Mensaje de '+t.
 if(t.texto){var q=document.createElement('blockquote');q.textContent='“'+t.texto+'”';f.appendChild(q);}
 var c=document.createElement('figcaption');c.textContent=[t.nombre,t.pais].filter(Boolean).join(' · ');f.appendChild(c);g.appendChild(f);});
 s.hidden=false;})();
+</script>
+<script>
+/* Botón flotante: un solo toque basta, aunque la página siga en movimiento. Reusa el click normal (mismo enlace y mismos eventos) y descarta el click duplicado. */
+document.querySelectorAll('.sticky a,.float a').forEach(function(a){var x,y,t=0,hecho=0;
+a.addEventListener('touchstart',function(e){var p=e.touches[0];x=p.clientX;y=p.clientY;t=e.touches.length===1?Date.now():0;},{passive:true});
+a.addEventListener('touchcancel',function(){t=0;});
+a.addEventListener('touchend',function(e){var p=e.changedTouches[0];if(!t||Date.now()-t>700||Math.abs(p.clientX-x)>12||Math.abs(p.clientY-y)>12)return;
+t=0;if(e.cancelable)e.preventDefault();a.click();hecho=Date.now();});
+a.addEventListener('click',function(e){if(e.isTrusted&&Date.now()-hecho<800){e.preventDefault();e.stopImmediatePropagation();}},true);});
 </script>
 </body>
 </html>

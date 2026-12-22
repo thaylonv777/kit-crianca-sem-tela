@@ -129,6 +129,15 @@ figcaption{font:400 12.5px/1.45 Poppins,sans-serif;color:var(--soft);margin-top:
 </style>
 <script>/* Píxel Taboola (Realize) */window._tfa=window._tfa||[];window._tfa.push({notify:'event',name:'page_view',id:2161263});
 !function(t,f,a,x){if(!document.getElementById(x)){t.async=1;t.src=a;t.id=x;f.parentNode.insertBefore(t,f)}}(document.createElement('script'),document.getElementsByTagName('script')[0],'//cdn.taboola.com/libtrc/unip/2161263/tfa.js','tb_tfa_script');</script>
+<style>
+/* Safari de iPhone: el primer toque en los últimos 44px de la pantalla abre la barra del navegador y no llega al botón. Por eso el botón flota más arriba. */
+.sticky a,.float a{touch-action:manipulation}
+html.ios-safari .sticky{bottom:60px;padding-top:0;padding-bottom:0;background:none;border:0;box-shadow:none;pointer-events:none}
+html.ios-safari .sticky .btn{pointer-events:auto}
+html.ios-safari .float{bottom:60px}
+html.ios-safari .float:not(.on):not(.show){transform:translateY(260%)}
+</style>
+<script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>
 </head>
 <body>
 <div class="read" id="read"></div>
@@ -305,6 +314,15 @@ function dots(sw,dt){var s=document.getElementById(sw),d=document.getElementById
  s.addEventListener("scroll",up,{passive:true});up();}
 dots("pages","pdots");dots("flav","fdots");
 document.querySelectorAll(".swipe img").forEach(function(i){i.oncontextmenu=function(e){e.preventDefault()}});
+</script>
+<script>
+/* Botón flotante: un solo toque basta, aunque la página siga en movimiento. Reusa el click normal (mismo enlace y mismos eventos) y descarta el click duplicado. */
+document.querySelectorAll('.sticky a,.float a').forEach(function(a){var x,y,t=0,hecho=0;
+a.addEventListener('touchstart',function(e){var p=e.touches[0];x=p.clientX;y=p.clientY;t=e.touches.length===1?Date.now():0;},{passive:true});
+a.addEventListener('touchcancel',function(){t=0;});
+a.addEventListener('touchend',function(e){var p=e.changedTouches[0];if(!t||Date.now()-t>700||Math.abs(p.clientX-x)>12||Math.abs(p.clientY-y)>12)return;
+t=0;if(e.cancelable)e.preventDefault();a.click();hecho=Date.now();});
+a.addEventListener('click',function(e){if(e.isTrusted&&Date.now()-hecho<800){e.preventDefault();e.stopImmediatePropagation();}},true);});
 </script>
 </body>
 </html>
