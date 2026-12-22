@@ -61,8 +61,12 @@ function ev(n,p){gtag('event',n,p||{});}</script>
 /* Safari de iPhone: con su barra recogida, el primer toque abajo solo la vuelve a abrir y no llega al botón.
    Aquí el contenido se desplaza dentro de #pg y no en la página, para que la barra siga abierta y baste un toque. */
 .sticky a,.float a{touch-action:manipulation}
+/* Fondo del botón flotante: vidrio esmerilado con borde superior difuminado; sin soporte de blur, crema casi opaco */
+.sticky{background:none;box-shadow:none}
+.sticky::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-26px;bottom:-140px;pointer-events:none;background:rgba(255,251,245,.94);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sticky::before{background:rgba(255,251,245,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}}
 html.ios-safari,html.ios-safari body{height:100%;overflow:hidden}
-html.ios-safari{background:#fff}
+html.ios-safari{background:var(--crema)}
 html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;overscroll-behavior-y:contain}
 </style>
 <script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>

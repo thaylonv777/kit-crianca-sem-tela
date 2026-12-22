@@ -231,10 +231,24 @@ src="https://www.facebook.com/tr?id=1690059139159773&ev=PageView&noscript=1"
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VKLZL2MBWD"></script>
 <script>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VKLZL2MBWD',{send_page_view:false});
 function ev(n,p){p=p||{};dataLayer.push(Object.assign({event:n},p));gtag('event',n,p);}</script>
+<style>
+/* Safari de iPhone: con su barra recogida, el primer toque abajo solo la vuelve a abrir y no llega al botón.
+   Aquí el contenido se desplaza dentro de #pg y no en la página, para que la barra siga abierta y baste un toque. */
+.sticky a,.float a{touch-action:manipulation}
+/* Fondo del botón flotante: vidrio esmerilado con borde superior difuminado; sin soporte de blur, crema casi opaco */
+.sticky{border-top:0;background:none;box-shadow:none}
+.sticky::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-26px;bottom:-140px;pointer-events:none;background:rgba(255,255,255,.94);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sticky::before{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}}
+html.ios-safari,html.ios-safari body{height:100%;overflow:hidden}
+html.ios-safari{background:#fff}
+html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;overscroll-behavior-y:contain}
+</style>
+<script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8HS3CPC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+<div id="pg">
 <div class="topbar">OFERTA DE LANÇAMENTO · ACESSO IMEDIATO POR E-MAIL</div>
 
 <!-- ============ HERO ============ -->
@@ -382,7 +396,7 @@ function ev(n,p){p=p||{};dataLayer.push(Object.assign({event:n},p));gtag('event'
     <p style="text-align:center;color:var(--suave);font-size:15px;margin-top:20px;max-width:70ch;margin-left:auto;margin-right:auto">
       Indicado dos 2 aos 10 anos. O bônus de atividades adaptadas foi montado com menos estímulo por folha e uma tarefa por vez, pensando em crianças com TEA e TDAH.
     </p>
-  </div>
+  
 </section>
 
 <!-- ============ BÔNUS ============ -->
@@ -544,6 +558,8 @@ function ev(n,p){p=p||{};dataLayer.push(Object.assign({event:n},p));gtag('event'
   </div>
 </footer>
 
+</div><!-- /#pg -->
+
 <!-- ============ BARRA FIXA MOBILE ============ -->
 <div class="sticky">
   <div class="in">
@@ -586,9 +602,9 @@ document.querySelectorAll('a.btn:not([data-checkout])').forEach(function(a){
 (function(){
   var marcas=[25,50,75,90], feitas={};
   window.addEventListener('scroll',function(){
-    var h=document.documentElement, pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);
+    var h=document.documentElement.classList.contains('ios-safari')?document.getElementById('pg'):document.documentElement, pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);
     marcas.forEach(function(m){ if(pct>=m && !feitas[m]){ feitas[m]=1; ev('rolagem',{percentual:m}); } });
-  },{passive:true});
+  },{passive:true,capture:true});
   var oferta=document.querySelector('.planos');
   if(oferta && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ ev('viu_oferta'); io.disconnect(); } },{threshold:.3});
@@ -596,6 +612,15 @@ document.querySelectorAll('a.btn:not([data-checkout])').forEach(function(a){
   }
   [15,30,60].forEach(function(t){ setTimeout(function(){ ev('tempo_na_pagina',{segundos:t}); }, t*1000); });
 })();
+</script>
+<script>
+/* Botón flotante: un solo toque basta, aunque la página siga en movimiento. Reusa el click normal (mismo enlace y mismos eventos) y descarta el click duplicado. */
+document.querySelectorAll('.sticky a,.float a').forEach(function(a){var x,y,t=0,hecho=0;
+a.addEventListener('touchstart',function(e){var p=e.touches[0];x=p.clientX;y=p.clientY;t=e.touches.length===1?Date.now():0;},{passive:true});
+a.addEventListener('touchcancel',function(){t=0;});
+a.addEventListener('touchend',function(e){var p=e.changedTouches[0];if(!t||Date.now()-t>700||Math.abs(p.clientX-x)>12||Math.abs(p.clientY-y)>12)return;
+t=0;if(e.cancelable)e.preventDefault();a.click();hecho=Date.now();});
+a.addEventListener('click',function(e){if(e.isTrusted&&Date.now()-hecho<800){e.preventDefault();e.stopImmediatePropagation();}},true);});
 </script>
 </body>
 </html>
