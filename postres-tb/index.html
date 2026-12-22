@@ -130,16 +130,17 @@ figcaption{font:400 12.5px/1.45 Poppins,sans-serif;color:var(--soft);margin-top:
 <script>/* Píxel Taboola (Realize) */window._tfa=window._tfa||[];window._tfa.push({notify:'event',name:'page_view',id:2161263});
 !function(t,f,a,x){if(!document.getElementById(x)){t.async=1;t.src=a;t.id=x;f.parentNode.insertBefore(t,f)}}(document.createElement('script'),document.getElementsByTagName('script')[0],'//cdn.taboola.com/libtrc/unip/2161263/tfa.js','tb_tfa_script');</script>
 <style>
-/* Safari de iPhone: el primer toque en los últimos 44px de la pantalla abre la barra del navegador y no llega al botón. Por eso el botón flota más arriba. */
+/* Safari de iPhone: con su barra recogida, el primer toque abajo solo la vuelve a abrir y no llega al botón.
+   Aquí el contenido se desplaza dentro de #pg y no en la página, para que la barra siga abierta y baste un toque. */
 .sticky a,.float a{touch-action:manipulation}
-html.ios-safari .sticky{bottom:60px;padding-top:0;padding-bottom:0;background:none;border:0;box-shadow:none;pointer-events:none}
-html.ios-safari .sticky .btn{pointer-events:auto}
-html.ios-safari .float{bottom:60px}
-html.ios-safari .float:not(.on):not(.show){transform:translateY(260%)}
+html.ios-safari,html.ios-safari body{height:100%;overflow:hidden}
+html.ios-safari{background:#fff}
+html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;overscroll-behavior-y:contain}
 </style>
 <script>if(/iP(hone|od|ad)/.test(navigator.userAgent)&&/Version\/.*Safari\//.test(navigator.userAgent))document.documentElement.classList.add('ios-safari');</script>
 </head>
 <body>
+<div id="pg">
 <div class="read" id="read"></div>
 <div class="ad">Publicidad · <b>Contenido patrocinado</b> por Mi Negocio de Postres en Vaso</div>
 <header class="mast"><div class="wrap"><div class="logo"><i>🧁</i>El Blog de Postres en Vaso</div><small>Emprender desde casa</small></div></header>
@@ -267,6 +268,7 @@ html.ios-safari .float:not(.on):not(.show){transform:translateY(260%)}
  <div class="disc">Este es un <b>contenido patrocinado</b> de Mi Negocio de Postres en Vaso, un recetario digital de uso personal. Lucía es un personaje ilustrativo y las imágenes son ilustrativas. Los valores son un ejemplo de referencia; los resultados dependen de cada persona.</div>
 </main>
 
+</div><!-- /#pg -->
 <div class="float" id="float"><span>¿Con qué 3 postres empezarías tú?</span><a href="#quiz">Hacer el test</a></div>
 
 <script>
@@ -277,9 +279,9 @@ try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}})();
 
 /* barra de lectura + botón flotante */
 var read=document.getElementById("read"),fl=document.getElementById("float"),qz=document.getElementById("quiz");
-function onScroll(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-innerHeight)*100;read.style.width=Math.min(100,p)+"%";
+function onScroll(){var h=document.documentElement.classList.contains("ios-safari")?document.getElementById("pg"):document.documentElement,p=h.scrollTop/(h.scrollHeight-innerHeight)*100;read.style.width=Math.min(100,p)+"%";
  var r=qz.getBoundingClientRect();fl.classList.toggle("on",h.scrollTop>innerHeight*1.2&&(r.top>innerHeight||r.bottom<0));}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
+addEventListener("scroll",onScroll,{passive:true,capture:true});onScroll();
 
 /* aparición */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}})},{threshold:.25});
