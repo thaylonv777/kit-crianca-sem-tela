@@ -223,8 +223,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
 var it=document.getElementById("items");[].forEach.call(it.children,function(c,i){c.style.transitionDelay=(i*.09)+"s"});io.observe(it);
 var st=document.getElementById("sticky");addEventListener("scroll",function(){st.classList.toggle("on",scrollY>innerHeight*.9)},{passive:true});
-/* ===== precio en moneda local (mismos valores del checkout Hotmart, 15/12/2026) ===== */
-(function(){var P={MX:'$121,80 MXN',DO:'RD$329 DOP',PA:'B/.7,00 PAB',AR:'$9.644 ARS',CL:'$6.482 CLP',PE:'S/ 19,00 PEN',CO:'$18.554 COP',EC:'US$ 5',BO:'Bs 64,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.335 CRC',SV:'US$ 5',HN:'L142,00 HNL',PY:'₲33.240 PYG',UY:'$220 UYU'};
+/* ===== precio en moneda local (mismos valores del checkout Hotmart, 21/12/2026) ===== */
+(function(){var P={MX:'$124,12 MXN',DO:'RD$327 DOP',PA:'B/.7,00 PAB',AR:'$9.637 ARS',CL:'$6.306 CLP',PE:'S/ 19,00 PEN',CO:'$18.172 COP',EC:'US$ 5',BO:'Bs 62,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.334 CRC',SV:'US$ 5',HN:'L142,00 HNL',PY:'₲33.027 PYG',UY:'$220 UYU'};
 fetch('/api/geo').then(function(r){return r.json()}).then(function(d){var v=P[d.c];if(!v||v==='US$ 5')return;
 document.querySelectorAll('.lp').forEach(function(e){e.innerHTML=v+'<span style="display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px">equivale a US$ 5</span>';});
 document.querySelectorAll('.lpi').forEach(function(e){e.textContent=v});}).catch(function(){});})();
