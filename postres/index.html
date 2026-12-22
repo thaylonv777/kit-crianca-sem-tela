@@ -26,7 +26,7 @@ h1{font-size:clamp(30px,5.4vw,50px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-si
 .btn{display:block;width:100%;max-width:440px;background:var(--verde);color:#fff;text-align:center;font-weight:800;font-size:19px;padding:18px 20px;border-radius:14px;text-decoration:none;box-shadow:0 8px 0 #1f7a41,0 14px 26px #2fa35a55;text-transform:uppercase;letter-spacing:.5px;transition:transform .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 4px 0 #1f7a41}
 .btn.mx{margin:0 auto}
-.price{display:flex;align-items:baseline;gap:12px;margin:14px 0 4px}.old{text-decoration:line-through;color:#a08880;font-size:22px}.now{font-size:46px;font-weight:800;color:var(--rosa)}
+.price{display:flex;align-items:baseline;gap:12px;margin:14px 0 4px}.old{text-decoration:line-through;color:#a08880;font-size:22px}.lpb{white-space:nowrap}.badge2 b.loc{font-size:18px!important;text-align:center}.badge2 b.loc small{display:block;font-size:11px}.now{font-size:46px;font-weight:800;color:var(--rosa)}
 .mini{font-size:14px;color:var(--suave)}.trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:#5b4039}
 .chips span{display:inline-block;background:#fff;border:1.5px solid #F3D9C9;border-radius:30px;padding:5px 12px;margin:3px;font-size:14px;font-weight:500}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1.5px solid #F3D9C9;border-radius:16px;padding:20px}
@@ -47,7 +47,9 @@ footer{text-align:center;font-size:13px;color:var(--suave);padding:30px 20px 90p
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 20px #0002;padding:10px 14px;display:none;z-index:20}
 .sticky .btn{max-width:none;font-size:16px;padding:14px}
 @media(max-width:820px){.gal{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.badge2{width:96px;height:96px}.badge2 b{font-size:21px}.hero .grid{grid-template-columns:1fr}.hero .img{order:-1}.cards{grid-template-columns:1fr 1fr}.peek{grid-template-columns:1fr}.for{grid-template-columns:1fr}
-.item{grid-template-columns:90px 1fr}.item img{width:90px}.item .v{grid-column:2}.guar{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}.sticky{display:block}section{padding:44px 0}}
+.item{grid-template-columns:90px 1fr}.item img{width:90px}.item .v{grid-column:2}.guar{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}.sticky{display:block}section{padding:44px 0}
+.hero{padding:14px 0 40px}.hero .grid{gap:16px}.heroimg img{display:block;max-width:none;height:clamp(190px,34vh,300px);object-fit:cover;object-position:50% 58%;border-width:4px;border-radius:20px}.hero h1{margin-bottom:8px}.hero .eyebrow{font-size:12px;margin-bottom:4px}.price{flex-wrap:wrap}.now{font-size:38px;line-height:1.15}.old{font-size:18px;white-space:nowrap}}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.testi figure{margin:0;background:#fff;border:1.5px solid #F3D9C9;border-radius:16px;padding:20px}.testi blockquote{margin:0 0 12px}.testi figcaption{font-size:14px;font-weight:600;color:var(--suave)}.testi img{width:100%;border-radius:12px;margin-bottom:12px}
 </style>
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -64,12 +66,12 @@ function ev(n,p){gtag('event',n,p||{});}</script>
   <div class="eyebrow">Recetario + guía para emprender</div>
   <h1>Prepara y vende postres en vaso desde tu casa esta misma semana</h1>
   <p class="lead"><b>109 recetas en gramos</b> (100 sin horno), la planilla que te dice <b>cuánto cobrar</b> y los mensajes listos para <b>vender por WhatsApp</b>. Sin local, sin experiencia y con poca inversión.</p>
-  <div class="price"><span class="old">US$ 27</span><span class="now lp">US$ 5</span></div>
+  <div class="price"><span class="old" data-usd="27">US$ 27</span><span class="now lp">US$ 5</span></div>
   <div class="mini">Pago único · se cobra en tu moneda local · acceso inmediato</div><br>
   <a class="btn cta" href="#oferta">Quiero mi recetario</a>
   <div class="trust"><span>✓ Pago seguro</span><span>✓ Llega a tu correo al instante</span><span>✓ Garantía de 7 días</span></div>
  </div>
- <div class="img center heroimg"><img src="/postres/img/f-01-hero.webp" alt="Postres en vaso caseros listos para vender"><div class="badge2">109 recetas<br><b>US$ 5</b></div></div>
+ <div class="img center heroimg"><img src="/postres/img/f-01-hero.webp" alt="Postres en vaso caseros listos para vender"><div class="badge2">109 recetas<br><b class="lpb">US$ 5</b></div></div>
 </div></header>
 
 <section style="padding:36px 0 10px"><div class="wrap"><div class="gal"><img src="/postres/img/f-05-fresa.webp" alt="Cheesecake de fresa en vaso"><img src="/postres/img/f-07-oreo.webp" alt="Postre de Oreo en vaso"><img src="/postres/img/f-04-bandeja.webp" alt="Bandeja de postres en vaso"><img src="/postres/img/f-06-caja.webp" alt="Caja de regalo con postres en vaso"></div></div></section>
@@ -91,7 +93,7 @@ function ev(n,p){gtag('event',n,p||{});}</script>
   <div class="card"><div class="n">💬</div><h3>Qué decir al ofrecer</h3><p>36 mensajes listos para estados, contactos, oficinas y fiestas.</p></div>
   <div class="card"><div class="n">📅</div><h3>Pedidos todo el año</h3><p>Calendario con qué vender cada mes y un plan semanal de ventas.</p></div>
  </div>
- <br><div class="center"><a class="btn mx cta" href="#oferta">Empezar hoy por US$ 5</a></div>
+ <br><div class="center"><a class="btn mx cta" href="#oferta">Empezar hoy por <span class="lpb">US$ 5</span></a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -108,17 +110,22 @@ function ev(n,p){gtag('event',n,p||{});}</script>
  <h3>Navidad y fiestas</h3><div class="chips"><span>Rompope</span><span>Turrón</span><span>Panettone</span><span>Tronco navideño</span><span>Ponche</span><span>Cereza</span><span>y más</span></div>
 </div></section>
 
+<section id="testimonios" class="alt" hidden><div class="wrap">
+ <div class="center"><div class="eyebrow">Ellas ya empezaron</div><h2>Lo que dicen quienes lo compraron</h2></div><br>
+ <div class="testi"></div>
+</div></section>
+
 <section id="oferta"><div class="wrap">
  <div class="center"><div class="eyebrow">Todo lo que recibes</div><h2>Recetario completo + 5 bonos</h2><img src="/postres/img/bundle.webp" alt="Recetario y bonos" style="width:100%;max-width:720px"></div><br>
  <div class="items">
-  <div class="item"><img src="/postres/img/cover.webp" alt=""><div><span class="tag">Principal</span><h3>Mi Negocio de Postres en Vaso</h3>131 páginas · 109 recetas en gramos · plan de tu primera tanda en 3 días · cuánto cobrar · higiene y conservación · cómo vender tus primeros 50 vasos.</div><div class="v">US$ 27</div></div>
-  <div class="item"><img src="/postres/img/planilla.webp" alt=""><div><span class="tag">Bono 1</span><h3>Planilla de costos y ventas</h3>Calcula costo, precio sugerido y ganancia de cada postre. Incluye registro de ventas, pedidos y lista de compras.</div><div class="v">US$ 12</div></div>
-  <div class="item"><img src="/postres/img/b2.webp" alt=""><div><span class="tag">Bono 2</span><h3>36 mensajes listos para vender</h3>Estados de WhatsApp, mensajes a contactos, respuestas rápidas, oficinas, fiestas y fechas especiales.</div><div class="v">US$ 9</div></div>
-  <div class="item"><img src="/postres/img/b3.webp" alt=""><div><span class="tag">Bono 3</span><h3>Etiquetas y carta para imprimir</h3>20 etiquetas de sabores, etiquetas de información y alérgenos, tarjetas de agradecimiento y carta de precios.</div><div class="v">US$ 9</div></div>
-  <div class="item"><img src="/postres/img/b4.webp" alt=""><div><span class="tag">Bono 4</span><h3>Calendario de ventas del año</h3>Qué vender cada mes según las fechas fuertes y tu plan de ventas semanal.</div><div class="v">US$ 7</div></div>
-  <div class="item"><img src="/postres/img/b5.webp" alt=""><div><span class="tag">Bono 5</span><h3>Presentación, empaques y fotos</h3>Qué vaso usar, cómo hacer capas perfectas, cajas de regalo y fotos con celular que venden.</div><div class="v">US$ 7</div></div>
+  <div class="item"><img src="/postres/img/cover.webp" alt=""><div><span class="tag">Principal</span><h3>Mi Negocio de Postres en Vaso</h3>131 páginas · 109 recetas en gramos · plan de tu primera tanda en 3 días · cuánto cobrar · higiene y conservación · cómo vender tus primeros 50 vasos.</div><div class="v" data-usd="27">US$ 27</div></div>
+  <div class="item"><img src="/postres/img/planilla.webp" alt=""><div><span class="tag">Bono 1</span><h3>Planilla de costos y ventas</h3>Calcula costo, precio sugerido y ganancia de cada postre. Incluye registro de ventas, pedidos y lista de compras.</div><div class="v" data-usd="12">US$ 12</div></div>
+  <div class="item"><img src="/postres/img/b2.webp" alt=""><div><span class="tag">Bono 2</span><h3>36 mensajes listos para vender</h3>Estados de WhatsApp, mensajes a contactos, respuestas rápidas, oficinas, fiestas y fechas especiales.</div><div class="v" data-usd="9">US$ 9</div></div>
+  <div class="item"><img src="/postres/img/b3.webp" alt=""><div><span class="tag">Bono 3</span><h3>Etiquetas y carta para imprimir</h3>20 etiquetas de sabores, etiquetas de información y alérgenos, tarjetas de agradecimiento y carta de precios.</div><div class="v" data-usd="9">US$ 9</div></div>
+  <div class="item"><img src="/postres/img/b4.webp" alt=""><div><span class="tag">Bono 4</span><h3>Calendario de ventas del año</h3>Qué vender cada mes según las fechas fuertes y tu plan de ventas semanal.</div><div class="v" data-usd="7">US$ 7</div></div>
+  <div class="item"><img src="/postres/img/b5.webp" alt=""><div><span class="tag">Bono 5</span><h3>Presentación, empaques y fotos</h3>Qué vaso usar, cómo hacer capas perfectas, cajas de regalo y fotos con celular que venden.</div><div class="v" data-usd="7">US$ 7</div></div>
  </div>
- <div class="total"><div>Valor total: <span style="text-decoration:line-through">US$ 71</span></div><div style="font-size:15px;margin-top:6px">Hoy, con precio de lanzamiento:</div><div class="now lp">US$ 5</div><div class="mini" style="color:#FFE9D6">Pago único · se cobra en tu moneda local · acceso inmediato · termina en <b id="t2" style="color:var(--oro)">00:00:00</b></div><br><a class="btn mx cta go" href="#">Comprar y empezar hoy</a><div class="trust" style="justify-content:center;color:#FFE9D6"><span>✓ Pago seguro</span><span>✓ Tarjeta de crédito o débito</span><span>✓ Garantía de 7 días</span></div></div>
+ <div class="total"><div>Valor total: <span data-usd="71" style="text-decoration:line-through">US$ 71</span></div><div style="font-size:15px;margin-top:6px">Hoy, con precio de lanzamiento:</div><div class="now lp">US$ 5</div><div class="mini" style="color:#FFE9D6">Pago único · se cobra en tu moneda local · acceso inmediato · termina en <b id="t2" style="color:var(--oro)">00:00:00</b></div><br><a class="btn mx cta go" href="#">Comprar y empezar hoy</a><div class="trust" style="justify-content:center;color:#FFE9D6"><span>✓ Pago seguro</span><span>✓ Tarjeta de crédito o débito</span><span>✓ Garantía de 7 días</span></div></div>
 </div></section>
 
 <section class="alt"><div class="wrap" style="max-width:820px">
@@ -148,11 +155,11 @@ function ev(n,p){gtag('event',n,p||{});}</script>
  <details><summary>¿Sirve en mi país?</summary><p>Sí. Usamos ingredientes de supermercado y una tabla con los nombres en México, Colombia, Perú, Chile, Argentina y más.</p></details>
  <details><summary>¿Cómo vendo si no tengo seguidores?</summary><p>El método empieza por tu círculo cercano, tu trabajo y tu colonia. Los mensajes del Bono 2 están hechos para eso.</p></details>
  <details><summary>¿Lo puedo ver en el celular?</summary><p>Sí. Puedes leerlo en celular, tablet o computadora, e imprimirlo si prefieres.</p></details>
- <br><div class="center"><a class="btn mx cta go" href="#">Quiero mi recetario por US$ 5</a></div>
+ <br><div class="center"><a class="btn mx cta go" href="#">Quiero mi recetario por <span class="lpb">US$ 5</span></a></div>
 </div></section>
 
 <footer>© 2026 Mi Negocio de Postres en Vaso · Uso personal. Prohibida su reventa o distribución.<br>Este sitio no forma parte de Facebook ni de Meta. Los resultados dependen de cada persona.</footer>
-<div class="sticky"><a class="btn cta go" href="#">Quiero mi recetario · US$ 5</a></div>
+<div class="sticky"><a class="btn cta go" href="#">Quiero mi recetario · <span class="lpb">US$ 5</span></a></div>
 
 <script>
 var CHECKOUT = "https://pay.hotmart.com/A108807635T?checkoutMode=10";
@@ -164,9 +171,9 @@ document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click
 <script>
 (function(){
 var ccEnviado=false;
-document.querySelectorAll('a.cta').forEach(function(a,i){a.addEventListener('click',function(){
-  if(a.classList.contains('go')){ if(ccEnviado) return; ccEnviado=true; ev('clique_checkout',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1}); }
-  else { ev('clique_cta',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1}); }
+document.querySelectorAll('a.cta').forEach(function(a,i){var rotulo=(a.textContent||'').trim().slice(0,40);a.addEventListener('click',function(){
+  if(a.classList.contains('go')){ if(ccEnviado) return; ccEnviado=true; ev('clique_checkout',{botao:rotulo,posicao:i+1}); }
+  else { ev('clique_cta',{botao:rotulo,posicao:i+1}); }
 });});
 var f={};window.addEventListener('scroll',function(){var h=document.documentElement,pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);[25,50,75,90].forEach(function(m){if(pct>=m&&!f[m]){f[m]=1;ev('rolagem',{percentual:m});}});},{passive:true});
 [15,30,60,120].forEach(function(t){setTimeout(function(){ev('tempo_na_pagina',{segundos:t});},t*1000);});
@@ -176,9 +183,28 @@ var o=document.getElementById('oferta');if(o&&'IntersectionObserver' in window){
 <script>
 /* Precios exactos del checkout Hotmart (21/12/2026) */
 (function(){var P={MX:'$124,12 MXN',DO:'RD$327 DOP',PA:'B/.7,00 PAB',AR:'$9.637 ARS',CL:'$6.306 CLP',PE:'S/ 19,00 PEN',CO:'$18.172 COP',EC:'US$ 5',BO:'Bs 62,00 BOB',GT:'Q42,00 GTQ',CR:'₡2.334 CRC',SV:'US$ 5',HN:'L142,00 HNL',PY:'₲33.027 PYG',UY:'$220 UYU'};
+/* Países que escriben los decimales con punto */
+var PUNTO={MX:1,DO:1,PA:1,PE:1,GT:1,HN:1,SV:1};
+function fmt(n,dec,c){var t=n.toFixed(dec).split('.'),m=PUNTO[c]?',':'.',d=PUNTO[c]?'.':',';return t[0].replace(/\B(?=(\d{3})+$)/g,m)+(t[1]&&+t[1]?d+t[1]:'');}
 fetch('/api/geo').then(function(r){return r.json()}).then(function(d){var v=P[d.c];if(!v||v==='US$ 5')return;
-document.querySelectorAll('.lp').forEach(function(e){e.innerHTML=v+'<span style="display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:4px">equivale a US$ 5</span>';});
+var num=v.match(/\d[\d.,]*/)[0],n=parseFloat(num.replace(/\./g,'').replace(',','.')),precio=v.replace(num,fmt(n,2,d.c));
+document.querySelectorAll('.lp').forEach(function(e){e.innerHTML=precio+'<span style="display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:4px">equivale a US$ 5</span>';});
+document.querySelectorAll('.lpb').forEach(function(e){e.textContent=precio;});
+var b2=document.querySelector('.badge2 b');if(b2){b2.innerHTML=precio.replace(/ ([A-Z]{3})$/,'<small>$1</small>');b2.classList.add('loc');}
+/* Valores tachados: mismo tipo de cambio del precio, redondeados */
+document.querySelectorAll('[data-usd]').forEach(function(e){e.textContent=v.replace(num,fmt(Math.round(n/5*e.getAttribute('data-usd')),0,d.c)).replace(/ [A-Z]{3}$/,'');});
 document.querySelectorAll('.mini').forEach(function(e){e.innerHTML=e.innerHTML.replace('se cobra en tu moneda local','precio en tu moneda');});}).catch(function(){});})();
+</script>
+<script>
+/* Solo mensajes reales de compradoras, con su permiso. Vacío = la sección no aparece.
+   Formato: {texto:'...', nombre:'...', pais:'...', img:'/postres/img/...'} (img opcional) */
+(function(){var T=[];if(!T.length)return;
+var s=document.getElementById('testimonios'),g=s.querySelector('.testi');
+T.forEach(function(t){var f=document.createElement('figure');
+if(t.img){var i=document.createElement('img');i.src=t.img;i.alt='Mensaje de '+t.nombre;i.loading='lazy';f.appendChild(i);}
+if(t.texto){var q=document.createElement('blockquote');q.textContent='“'+t.texto+'”';f.appendChild(q);}
+var c=document.createElement('figcaption');c.textContent=[t.nombre,t.pais].filter(Boolean).join(' · ');f.appendChild(c);g.appendChild(f);});
+s.hidden=false;})();
 </script>
 </body>
 </html>
