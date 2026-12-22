@@ -263,7 +263,7 @@ var steps = [
 ];
 var LAST_Q = steps.length-3; // índice de la última pantalla con pregunta
 /* ============ RESULTADO ============ */
-var RECS=[{n:"Cheesecake de fresa",img:"f-05-fresa.webp"},{n:"Postre de Oreo",img:"f-07-oreo.webp"},{n:"Pay de limón",img:"../img/pay-limon.webp"}];
+var RECS=[{n:"Cheesecake de fresa",img:"f-05-fresa.webp"},{n:"Postre de Oreo",img:"f-07-oreo.webp"},{n:"Pay de limón",img:"/postres-tb/img/pay-limon.webp"}];
 var FAVS = {
   cheesecakes:["Cheesecake de Oreo","Cheesecake de Lotus","Cheesecake de Nutella"],
   chocolate:["Mousse de chocolate","Postre de Ferrero","Cookies and cream"],
@@ -364,10 +364,10 @@ function render(){
       '<div class="kicker">Lo que usó Lucía</div>'+
       '<h2 class="q-title">'+(nom()?esc(nom())+", e":"E")+'sto es el recetario por dentro</h2>'+
       '<div class="gallery" id="gal">'+
-        '<figure><img src="../img/pagina-1.jpg" alt="Portada del recetario"><figcaption>La portada</figcaption></figure>'+
-        '<figure><img src="../img/pagina-3.jpg" alt="Receta: cheesecake de fresa"><figcaption>Así viene cada receta</figcaption></figure>'+
-        '<figure><img src="../img/pagina-2.jpg" alt="Índice de recetas"><figcaption>Parte del índice</figcaption></figure>'+
-        '<figure><img src="../img/pagina-4.jpg" alt="Cuánto cobrar por cada vaso"><figcaption>Cuánto cobrar por vaso</figcaption></figure>'+
+        '<figure><img src="/postres-tb/img/pagina-1.jpg" alt="Portada del recetario"><figcaption>La portada</figcaption></figure>'+
+        '<figure><img src="/postres-tb/img/pagina-3.jpg" alt="Receta: cheesecake de fresa"><figcaption>Así viene cada receta</figcaption></figure>'+
+        '<figure><img src="/postres-tb/img/pagina-2.jpg" alt="Índice de recetas"><figcaption>Parte del índice</figcaption></figure>'+
+        '<figure><img src="/postres-tb/img/pagina-4.jpg" alt="Cuánto cobrar por cada vaso"><figcaption>Cuánto cobrar por vaso</figcaption></figure>'+
       '</div><p class="swipe">Desliza para ver más →</p>'+
       '<div class="info"><ul class="list">'+
         '<li><span class="c">✓</span><span>Es un <b>recetario digital en PDF</b>, en español: <b>131 páginas</b> que abres en el celular (o imprimes). No es un curso ni un libro físico.</span></li>'+
@@ -409,7 +409,7 @@ function renderResult(){
       (favs.length?'<div class="d"><span class="ic">⭐</span><div><b>Después, tus favoritos</b><p>Como te gustan '+SABOR_TXT[A.sabor]+': '+favs.join(", ")+'.</p></div></div>':"")+
     '</div>'+
     '<div class="nextcard"><p>Las recetas exactas en gramos, y la respuesta a <b>“'+esc(A.freno_txt||"")+'”</b>, están en el recetario que usó Lucía.</p>'+
-    '<a class="btn btn-rose pulse" id="go" href="../oferta/">Ver mis recetas y el recetario →</a></div>'+
+    '<a class="btn btn-rose pulse" id="go" href="/postres-tb/oferta/">Ver mis recetas y el recetario →</a></div>'+
     '</div>';
 }
 function go(i,back){
