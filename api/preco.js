@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
     const metodos = (await r.json()).data.products[0].offer.paymentMethods;
     const { currency, value } = metodos.find((m) => m.type === 'CREDIT_CARD').amount;
     if (!(value > 0)) throw new Error('sem valor');
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800');
     // O checkout mostra essas moedas sem centavos (6386.73 aparece como 6387 CLP)
     const valor = ['CLP', 'COP', 'PYG'].includes(currency) ? Math.round(value) : value;
     res.end(JSON.stringify({ moneda: currency, valor }));
