@@ -1,14 +1,19 @@
-// Preço atual do checkout Hotmart do Postres no país pedido (?c=MX).
+// Preço atual do checkout Hotmart no país pedido (?c=MX). Sem ?p= é o Postres; ?p=mesa é o Mesa Sin Azúcar da Europa.
 // Usa a mesma consulta que a página de pagamento faz; se falhar, a landing fica com a tabela dela.
 const { randomUUID } = require('crypto');
-const PRODUTO = 'A108807635T';
-const OFERTA = 'lxj7e9ul';
+const PRODUTOS = {
+  postres: { produto: 'A108807635T', oferta: 'lxj7e9ul' },
+  mesa: { produto: 'F108848624H', oferta: 'ykid1aeb' },
+};
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
-  const pais = String(new URL(req.url, 'http://x').searchParams.get('c') || '');
-  if (!/^[A-Z]{2}$/.test(pais)) { res.statusCode = 400; return res.end('{}'); }
+  const busca = new URL(req.url, 'http://x').searchParams;
+  const pais = String(busca.get('c') || '');
+  const nome = busca.get('p') || 'postres';
+  const item = Object.hasOwn(PRODUTOS, nome) ? PRODUTOS[nome] : null;
+  if (!item || !/^[A-Z]{2}$/.test(pais)) { res.statusCode = 400; return res.end('{}'); }
   try {
     const id = randomUUID();
     const r = await fetch('https://pay.hotmart.com/api/next/load?hash=' + id, {
@@ -16,7 +21,7 @@ module.exports = async (req, res) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         tax: {}, regionIsoCode: '', sessionCode: randomUUID(), shopperAddress: {}, device: 'MOBILE',
-        items: [{ offer: OFERTA, affiliation: PRODUTO, quantity: 1 }],
+        items: [{ offer: item.oferta, affiliation: item.produto, quantity: 1 }],
         countryIsoCode: pais, checkoutLoadId: id,
       }),
       signal: AbortSignal.timeout(5000),
