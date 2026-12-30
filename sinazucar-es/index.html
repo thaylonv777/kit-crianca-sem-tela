@@ -2,7 +2,6 @@
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesa Sin Azúcar · 600 recetas sin azúcar añadida en 12 ebooks</title>
 <meta name="description" content="600 recetas sin azúcar añadida: postres, comidas, desayunos, snacks, airfryer, bebidas, panes y salsas. 12 ebooks en PDF. Pago único 9,90&nbsp;€.">
@@ -89,7 +88,7 @@ html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavio
   <p class="lead"><b>Mesa Sin Azúcar</b> te da ideas para desayunos, comidas, cenas, meriendas y postres. Sin azúcar, miel ni siropes. Abres el PDF, eliges y cocinas.</p>
   <div class="price"><span class="now">9,90&nbsp;€</span></div>
   <p class="mini">Pago único · precio final en euros · sin suscripciones</p>
-  <a class="btn cta go" href="#oferta">Quiero mis 600 recetas</a>
+  <a class="btn cta go" href="https://pay.hotmart.com/F108848624H?off=ykid1aeb&amp;checkoutMode=10">Quiero mis 600 recetas</a>
   <div class="trust"><span>🔒 Compra segura en Hotmart</span><span>🛡️ 7 días de garantía</span><span>📲 PDF para móvil, tablet u ordenador</span></div>
  </div>
  <div class="heroimg"><img src="/sinazucar/img/bundle.webp" alt="Los 12 ebooks de Mesa Sin Azúcar" width="1200" height="1200"></div>
@@ -125,7 +124,7 @@ html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavio
   <div class="price"><span class="now">9,90&nbsp;€</span></div>
   <ul class="lista"><li><b>600 recetas</b> sin azúcar añadida, del desayuno a la cena</li><li><b>8 recetarios</b> en PDF para móvil, tablet u ordenador</li><li>🎁 <b>4 bonos de regalo</b>, con menú de 4 semanas y lista base de la compra</li><li><b>Acceso de por vida:</b> pagas una vez</li></ul>
   <p class="mini"><b>Pago único. No es una suscripción.</b> Precio final en euros.</p>
-  <a class="btn mx cta go" href="#oferta">Comprar ahora · 9,90&nbsp;€</a>
+  <a class="btn mx cta go" href="https://pay.hotmart.com/F108848624H?off=ykid1aeb&amp;checkoutMode=10">Comprar ahora · 9,90&nbsp;€</a>
   <div class="trust" style="justify-content:center"><span>🔒 Compra segura en Hotmart</span><span>🛡️ 7 días de garantía</span><span>⚡ Acceso inmediato</span></div>
  </div>
 </div></section>
@@ -162,22 +161,21 @@ html.ios-safari #pg{height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavio
  <details><summary>¿Es un pago único?</summary><p>Sí: 9,90&nbsp;€. No hay suscripciones ni cargos recurrentes.</p></details>
  <details><summary>¿Cómo se entrega?</summary><p>Al aprobarse tu pago en Hotmart recibes por correo el acceso para descargar todo el material.</p></details>
  <details><summary>¿Los ingredientes se encuentran en España?</summary><p>La mayoría están en cualquier supermercado. El recetario nació en Latinoamérica: algunas recetas y nombres son de allí, y cada ebook trae una tabla con los nombres de los ingredientes en distintos países.</p></details>
- <br><div class="center"><h2>Esta noche ya sabes qué cenar</h2><div class="price" style="justify-content:center"><span class="now">9,90&nbsp;€</span></div><a class="btn mx cta go" href="#oferta">Comprar ahora · 9,90&nbsp;€</a><p class="mini" style="margin-top:14px">Compra segura en Hotmart · 7 días de garantía · acceso inmediato</p></div>
+ <br><div class="center"><h2>Esta noche ya sabes qué cenar</h2><div class="price" style="justify-content:center"><span class="now">9,90&nbsp;€</span></div><a class="btn mx cta go" href="https://pay.hotmart.com/F108848624H?off=ykid1aeb&amp;checkoutMode=10">Comprar ahora · 9,90&nbsp;€</a><p class="mini" style="margin-top:14px">Compra segura en Hotmart · 7 días de garantía · acceso inmediato</p></div>
 </div></section>
 
 <footer>© 2026 Mesa Sin Azúcar · Material para uso personal. Prohibida su reventa o distribución.<br><br>Este sitio ofrece recetas de cocina y no sustituye el asesoramiento médico. No diagnostica, trata ni cura ninguna enfermedad. Consulta a tu médico o nutricionista para un plan personalizado.<br><br>Este sitio no forma parte de Meta Platforms, Inc. ni de Facebook o Instagram, y no está respaldado por Meta de ninguna manera.</footer>
 </div><!-- /#pg -->
-<div class="sticky"><a class="btn cta go" href="#oferta">Comprar ahora · 9,90&nbsp;€</a></div>
+<div class="sticky"><a class="btn cta go" href="https://pay.hotmart.com/F108848624H?off=ykid1aeb&amp;checkoutMode=10">Comprar ahora · 9,90&nbsp;€</a></div>
 <div class="tinte" aria-hidden="true"></div>
 
 <script>
-/* PENDIENTE: enlace de la oferta de 9,90&nbsp;€ (con checkoutMode=10). Vacío = los botones solo bajan a la oferta. */
-var CHECKOUT = "";
-var qs=location.search.replace(/^\?/,'');if(CHECKOUT)document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT+(qs?(CHECKOUT.indexOf('?')>-1?'&':'?')+qs:'')});
-var icEnviado=false, ccEnviado=false;
+/* Oferta España: 9,52 EUR + IVA del 4 por ciento = 9,90 EUR en el checkout. InitiateCheckout lo cuenta solo Hotmart. */
+var CHECKOUT = "https://pay.hotmart.com/F108848624H?off=ykid1aeb&checkoutMode=10";
+var qs=location.search.replace(/^\?/,'');document.querySelectorAll('a.go').forEach(function(a){a.href=CHECKOUT+(qs?(CHECKOUT.indexOf('?')>-1?'&':'?')+qs:'')});
+var ccEnviado=false;
 document.querySelectorAll('a.cta').forEach(function(a,i){a.addEventListener('click',function(){
-  if(CHECKOUT&&!icEnviado){icEnviado=true;if(window.fbq)fbq('track','InitiateCheckout',{value:9.9,currency:'EUR'});}
-  if(CHECKOUT&&!ccEnviado){ccEnviado=true;ev('clique_checkout',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1});}
+  if(!ccEnviado){ccEnviado=true;ev('clique_checkout',{botao:(a.textContent||'').trim().slice(0,40),posicao:i+1});}
 });});
 (function(){
 var f={};window.addEventListener('scroll',function(){var h=document.documentElement.classList.contains('ios-safari')?document.getElementById('pg'):document.documentElement,pct=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);[25,50,75,90].forEach(function(m){if(pct>=m&&!f[m]){f[m]=1;ev('rolagem',{percentual:m});}});},{passive:true,capture:true});
